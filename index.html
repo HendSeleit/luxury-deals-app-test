@@ -468,7 +468,7 @@
                 if (!safeInitPi() || typeof window.Pi.authenticate !== "function") {
                     throw new Error("Pi SDK not available");
                 }
-                const auth = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+                const auth = await window.Pi.authenticate(["username", "payments", "wallet_address"], onIncompletePaymentFound);
                 accessToken = auth.accessToken;
 
                 const me = await fetchMe(auth.accessToken);
