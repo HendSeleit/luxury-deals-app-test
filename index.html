@@ -53,7 +53,8 @@
             transition: opacity 0.8s ease;
         }
 
-        body.drawer-open #realButterfly {
+        body.drawer-open #realButterfly,
+        body.search-open #realButterfly {
             opacity: 0 !important;
             visibility: hidden;
         }
@@ -126,7 +127,7 @@
            ============================================================ */
         .top-transparent-header {
             position: relative;
-            z-index: 60;
+            z-index: 1220;
             width: 100%;
             direction: ltr !important;
             unicode-bidi: isolate;
@@ -147,18 +148,32 @@
             position: relative;
         }
 
+        /* طبقة تظليل فورية تحت شريط البحث المنسدل لمنع أي تداخل أو جليتش */
+        .search-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 2, 14, 0.82);
+            display: none;
+            z-index: 1180;
+        }
+
+        .search-backdrop.open {
+            display: block;
+        }
+
         /* شريط البحث المنسدل الاحترافي في نفس مكان أيقونة السيرش */
         .inline-search-wrapper {
             position: relative;
             display: inline-flex;
             align-items: center;
+            z-index: 1230;
         }
 
         .inline-search-bar {
             display: none;
             align-items: center;
             gap: 6px;
-            background: rgba(20, 7, 38, 0.96);
+            background: rgba(20, 7, 38, 0.98);
             border: 1px solid var(--border-gold-strong);
             border-radius: 999px;
             padding: 4px 10px 4px 12px;
@@ -282,6 +297,7 @@
             align-items: center;
             gap: 6px;
             justify-self: end;
+            flex-shrink: 0;
         }
 
         .nav-icon-btn {
@@ -300,6 +316,7 @@
             transition: all 0.22s ease;
             position: relative;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .nav-icon-btn:hover {
@@ -330,6 +347,7 @@
             cursor: pointer;
             transition: all 0.22s ease;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .lang-circle-btn:hover {
@@ -1525,10 +1543,13 @@
             .header-left-controls {
                 order: 2;
                 gap: 4px;
+                flex: 1 1 auto;
+                min-width: 0;
             }
             .header-right-controls {
                 order: 3;
-                gap: 4px;
+                gap: 3px;
+                flex-shrink: 0;
             }
             #piUserBadge {
                 order: 4;
@@ -1540,31 +1561,31 @@
                 padding: 2px 10px;
             }
             .nav-icon-btn {
-                padding: 5px 6px;
-                font-size: 0.72rem;
-                gap: 4px;
+                padding: 5px 5px;
+                font-size: 0.7rem;
+                gap: 3px;
             }
             .nav-icon-btn svg {
-                width: 17px;
-                height: 17px;
+                width: 16px;
+                height: 16px;
             }
             .inline-search-bar {
-                width: 162px;
-                max-width: 46vw;
-                padding: 3px 8px;
+                width: 146px;
+                max-width: 39vw;
+                padding: 3px 7px;
             }
             .inline-search-input {
-                font-size: 0.74rem;
+                font-size: 0.72rem;
             }
             .inline-search-suggestions {
                 width: 270px;
                 max-width: 90vw;
             }
             .lang-circle-btn {
-                min-width: 30px;
-                height: 26px;
-                padding: 0 7px;
-                font-size: 0.68rem;
+                min-width: 28px;
+                height: 25px;
+                padding: 0 6px;
+                font-size: 0.66rem;
             }
             .hero-editorial-caption {
                 padding: 12px 14px 14px;
@@ -1595,6 +1616,9 @@
             <div class="wing wing-right"></div>
         </div>
     </div>
+
+    <!-- طبقة تظليل فورية عند فتح السيرش لمنع أي تداخل أو جليتش مع الطبقات السفلية -->
+    <div id="searchBackdrop" class="search-backdrop" onclick="closeInlineSearch()"></div>
 
     <!-- الشريط العلوي -->
     <header class="top-transparent-header" dir="ltr">
@@ -2049,7 +2073,7 @@
                 const startPos = getExactLetterTouch(perchTargets[0]);
                 butterfly.style.transform = `translate3d(${startPos.x.toFixed(2)}px, ${startPos.y.toFixed(2)}px, 0) rotate(${perchTargets[0].restAngle}deg)`;
                 butterfly.classList.add("perched");
-                if (!document.body.classList.contains("drawer-open")) {
+                if (!document.body.classList.contains("drawer-open") && !document.body.classList.contains("search-open")) {
                     butterfly.style.opacity = "1";
                 }
             }, 300);
@@ -2780,6 +2804,7 @@
            القائمة الجانبية، البحث، النشرة البريدية، النوافذ، وتبديل اللغة
            ============================================================ */
         function openSideDrawer() {
+            closeInlineSearch();
             document.body.classList.add("drawer-open");
             document.getElementById("sideDrawerBackdrop").classList.add("open");
         }
@@ -2787,7 +2812,7 @@
             document.body.classList.remove("drawer-open");
             document.getElementById("sideDrawerBackdrop").classList.remove("open");
             const butterfly = document.getElementById("realButterfly");
-            if (butterfly) butterfly.style.opacity = "1";
+            if (butterfly && !document.body.classList.contains("search-open")) butterfly.style.opacity = "1";
             ensureHeroVideoPlaying();
         }
 
@@ -2801,6 +2826,7 @@
             const trigger = document.getElementById("inlineSearchTriggerBtn");
             const input = document.getElementById("inlineSearchInput");
             const suggestions = document.getElementById("inlineSearchSuggestions");
+            const backdrop = document.getElementById("searchBackdrop");
             if (!bar || !trigger) return;
 
             const isOpen = bar.classList.contains("open");
@@ -2809,6 +2835,8 @@
                 return;
             }
 
+            document.body.classList.add("search-open");
+            if (backdrop) backdrop.classList.add("open");
             bar.classList.add("open");
             trigger.style.display = "none";
             if (suggestions) suggestions.classList.add("open");
@@ -2823,9 +2851,16 @@
             const bar = document.getElementById("inlineSearchBar");
             const trigger = document.getElementById("inlineSearchTriggerBtn");
             const suggestions = document.getElementById("inlineSearchSuggestions");
+            const backdrop = document.getElementById("searchBackdrop");
+            document.body.classList.remove("search-open");
+            if (backdrop) backdrop.classList.remove("open");
             if (bar) bar.classList.remove("open");
             if (suggestions) suggestions.classList.remove("open");
             if (trigger) trigger.style.display = "inline-flex";
+            const butterfly = document.getElementById("realButterfly");
+            if (butterfly && !document.body.classList.contains("drawer-open")) {
+                butterfly.style.opacity = "1";
+            }
         }
 
         function getAllSellableItems() {
