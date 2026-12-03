@@ -845,6 +845,100 @@
             outline: none;
         }
 
+        /* ============================================================
+           صفحة المحتوى القانوني داخل التطبيق (متوافقة مع هوية التطبيق)
+           ============================================================ */
+        #legalWorkspace {
+            display: none;
+            max-width: 1040px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 28px 20px 48px;
+            flex: 1;
+        }
+
+        #legalWorkspace.active {
+            display: block;
+        }
+
+        .legal-tabs-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .legal-tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            color: var(--text-muted);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .legal-tab-btn.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+            color: #120620;
+            font-weight: 700;
+            border-color: var(--gold-bright);
+        }
+
+        .legal-document-card {
+            background: linear-gradient(180deg, rgba(26, 9, 46, 0.94) 0%, rgba(16, 5, 29, 0.98) 100%);
+            border: 1px solid var(--border-gold-strong);
+            border-radius: 16px;
+            padding: 28px 30px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+            line-height: 1.85;
+            color: #ece4f5;
+        }
+
+        .legal-document-card h3 {
+            font-family: 'Cormorant Garamond', 'Cinzel', serif;
+            color: var(--gold-bright);
+            font-size: 1.55rem;
+            margin: 22px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(212, 166, 74, 0.22);
+        }
+
+        .legal-document-card h3:first-child {
+            margin-top: 0;
+        }
+
+        .legal-document-card p,
+        .legal-document-card li {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            margin-bottom: 10px;
+        }
+
+        .legal-document-card ul {
+            padding-inline-start: 22px;
+            margin-bottom: 14px;
+        }
+
+        .legal-document-card a {
+            color: var(--gold-bright);
+            text-decoration: underline;
+        }
+
+        .legal-source-note {
+            margin-top: 18px;
+            font-size: 0.78rem;
+            color: rgba(200, 189, 214, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
         .products-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1365,6 +1459,30 @@
         </div>
     </section>
 
+    <!-- صفحة الشروط القانونية والخصوصية وشروط البيع داخل التطبيق -->
+    <section id="legalWorkspace" aria-live="polite">
+        <div class="workspace-topbar">
+            <div class="workspace-heading">
+                <h2 id="legalWsTitle" data-i18n="legalPageTitle">Legal &amp; Policies</h2>
+                <p id="legalWsSubtitle" data-i18n="legalPageSubtitle">Terms of Service, Privacy Policy &amp; Conditions of Sale</p>
+            </div>
+            <button class="back-home-btn" onclick="goHome()" data-i18n="backHome">&larr; Back to All Categories</button>
+        </div>
+
+        <div class="legal-tabs-bar">
+            <button id="legalTabAll" class="legal-tab-btn active" onclick="openLegalView('all')" data-i18n="legalTabAll">All Legal Terms</button>
+            <button id="legalTabLegal" class="legal-tab-btn" onclick="openLegalView('legal')" data-i18n="legal">LEGAL</button>
+            <button id="legalTabPrivacy" class="legal-tab-btn" onclick="openLegalView('privacy')" data-i18n="privacy">PRIVACY POLICY</button>
+            <button id="legalTabConditions" class="legal-tab-btn" onclick="openLegalView('conditions')" data-i18n="conditions">CONDITIONS OF SALE</button>
+        </div>
+
+        <div id="legalContentBox" class="legal-document-card"></div>
+        <div class="legal-source-note">
+            <span id="legalSourceStatus">Luxury Deals Store &bull; legal.html</span>
+            <a href="legal.html" target="_blank" rel="noopener noreferrer" data-i18n="openRawLegal">Open legal.html standalone</a>
+        </div>
+    </section>
+
     <!-- قسم النشرة البريدية + اللوجو المفرغ + روابط كبار الشخصيات والفوتر -->
     <footer class="newsletter-footer-block">
         <h3 class="newsletter-title" data-i18n="newsletterTitle">THE LUXURY DEALS NEWSLETTER</h3>
@@ -1390,12 +1508,12 @@
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
         </div>
 
-        <!-- الشريط القانوني يفتح legal.html في صفحة جديدة -->
+        <!-- الشريط القانوني يفتح صفحة legal.html داخل التطبيق بنفس أسلوب الأقسام -->
         <div class="footer-bottom-legal">
-            <a href="legal.html" target="_blank" rel="noopener noreferrer" data-i18n="legal">LEGAL</a>
-            <a href="legal.html#privacy" target="_blank" rel="noopener noreferrer" data-i18n="privacy">PRIVACY POLICY</a>
-            <a href="legal.html#conditions" target="_blank" rel="noopener noreferrer" data-i18n="conditions">CONDITIONS OF SALE</a>
-            <button onclick="openInfoModal('sitemap')" data-i18n="sitemap">SITE MAP &#9662;</button>
+            <button type="button" onclick="openLegalView('legal')" data-i18n="legal">LEGAL</button>
+            <button type="button" onclick="openLegalView('privacy')" data-i18n="privacy">PRIVACY POLICY</button>
+            <button type="button" onclick="openLegalView('conditions')" data-i18n="conditions">CONDITIONS OF SALE</button>
+            <button type="button" onclick="openInfoModal('sitemap')" data-i18n="sitemap">SITE MAP &#9662;</button>
             <span>&copy; LUXURY DEALS DEVS 2026 &copy;</span>
         </div>
     </footer>
@@ -1979,9 +2097,188 @@
 
         function goHome() {
             activeCategoryKey = null;
+            legalViewActive = false;
             document.getElementById("homeView").style.display = "block";
             document.getElementById("categoryWorkspace").classList.remove("active");
+            document.getElementById("legalWorkspace").classList.remove("active");
             window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openCategory(catKey) {
+            const cat = STORE_DATA[catKey];
+            if (!cat) return;
+            activeCategoryKey = catKey;
+            legalViewActive = false;
+
+            if (catKey === "watches") {
+                wsFilterState = { split: "Men", brand: "all" };
+            } else if (catKey === "bags") {
+                wsFilterState = { split: "Women", brand: "all" };
+            } else if (catKey === "cars") {
+                wsFilterState = { split: "Vintage", brand: "all" };
+            } else if (catKey === "jewelry") {
+                wsFilterState = { brand: "all", subtype: "all" };
+            } else if (catKey === "realestate") {
+                wsFilterState = { country: "All Countries", propType: "all" };
+            } else {
+                wsFilterState = {};
+            }
+
+            document.getElementById("homeView").style.display = "none";
+            document.getElementById("legalWorkspace").classList.remove("active");
+            const ws = document.getElementById("categoryWorkspace");
+            ws.classList.add("active");
+
+            renderCategoryWorkspace();
+            ws.scrollIntoView({ behavior: "smooth" });
+        }
+
+        /* ============================================================
+           فتح وعرض محتوى legal.html داخل التطبيق بشكل منسق وأنيق
+           ============================================================ */
+        let legalViewActive = false;
+        let currentLegalSection = "all";
+        let cachedLegalHtmlText = null;
+
+        const DEFAULT_LEGAL_CONTENT = {
+            legal: {
+                titleEn: "Legal Notice & Authenticity Guarantee",
+                titleAr: "الإشعار القانوني وضمان الأصالة",
+                htmlEn: `
+                    <h3>Legal Notice</h3>
+                    <p><strong>Luxury Deals Store</strong> is curated by the Luxury Deals Dev Team in alignment with global Pi Network standards and digital commerce compliance.</p>
+                    <ul>
+                        <li><strong>Authenticity Guarantee:</strong> Every watch, fine jewelry piece, collector bag, exotic vehicle, real estate listing, and rare antique undergoes provenance and authenticity verification prior to listing.</li>
+                        <li><strong>Intellectual Property:</strong> All brand presentations, curated descriptions, interface architecture, and bespoke visual compositions belong to their respective owners and Luxury Deals Store.</li>
+                    </ul>
+                `,
+                htmlAr: `
+                    <h3>الإشعار القانوني وضمان الأصالة</h3>
+                    <p>تُدار منصة <strong>Luxury Deals Store</strong> بواسطة فريق Luxury Deals Dev Team وفق معايير شبكة Pi Network وضوابط التجارة الرقمية.</p>
+                    <ul>
+                        <li><strong>ضمان الأصالة والتوثيق:</strong> تخضع جميع الساعات والمجوهرات والشنط والسيارات والعقارات والتحف النادرة لفحص وتوثيق المصدر قبل عرضها.</li>
+                        <li><strong>الملكية الفكرية:</strong> جميع حقوق تصميم الواجهة وتنسيق المحتوى والعروض محفوظة لمنصة Luxury Deals Store ولأصحاب العلامات التجارية المعنية.</li>
+                    </ul>
+                `
+            },
+            privacy: {
+                titleEn: "Privacy Policy",
+                titleAr: "سياسة الخصوصية",
+                htmlEn: `
+                    <h3>Privacy Policy</h3>
+                    <p>We respect your privacy and protect your session and identity details when browsing or authenticating with Pi Network.</p>
+                    <ul>
+                        <li><strong>Identity &amp; Session Data:</strong> When signing in with Pi Network, only authorized public profile scopes (such as username or wallet address when permitted) are used to personalize your session.</li>
+                        <li><strong>Communications:</strong> Newsletter email addresses are used strictly for requested luxury collection updates and private viewing invitations.</li>
+                    </ul>
+                `,
+                htmlAr: `
+                    <h3>سياسة الخصوصية</h3>
+                    <p>نلتزم بحماية خصوصيتك وبيانات جلستك عند تصفح المنصة أو تسجيل الدخول عبر شبكة Pi Network.</p>
+                    <ul>
+                        <li><strong>بيانات الهوية والجلسة:</strong> عند تسجيل الدخول عبر Pi، تُستخدم الصلاحيات المصرح بها فقط (مثل اسم المستخدم أو عنوان المحفظة عند السماح) لإدارة تجربتك داخل المتجر.</li>
+                        <li><strong>المراسلات البريدية:</strong> يُستخدم البريد الإلكتروني المدخل في النشرة البريدية لإرسال التحديثات الحصرية ودعوات المعاينة فقط.</li>
+                    </ul>
+                `
+            },
+            conditions: {
+                titleEn: "Conditions of Sale & Delivery",
+                titleAr: "شروط البيع والتوصيل",
+                htmlEn: `
+                    <h3>Conditions of Sale</h3>
+                    <p>All orders placed on Luxury Deals Store are subject to item availability, authenticity confirmation, and payment settlement.</p>
+                    <ul>
+                        <li><strong>Pi Network Settlement:</strong> Transactions initiated inside Pi Browser follow the Pi payment approval and completion flow.</li>
+                        <li><strong>Insured Delivery &amp; Concierge:</strong> High-value items, vehicles, and real estate inquiries receive dedicated concierge coordination and insured delivery arrangements.</li>
+                    </ul>
+                `,
+                htmlAr: `
+                    <h3>شروط البيع والتوصيل</h3>
+                    <p>تخضع جميع الطلبات عبر Luxury Deals Store لتوافر القطعة وتأكيد الأصالة وإتمام التسوية المالية.</p>
+                    <ul>
+                        <li><strong>الدفع عبر Pi Network:</strong> تتم المدفوعات داخل متصفح Pi وفق دورة الموافقة والإتمام المعتمدة.</li>
+                        <li><strong>التوصيل المؤمّن والمتابعة الخاصة:</strong> تحظى القطع النادرة والسيارات والعقارات بمتابعة مباشرة من فريق خدمة العملاء وترتيبات شحن وتسليم آمنة.</li>
+                    </ul>
+                `
+            }
+        };
+
+        async function loadExternalLegalFile() {
+            if (cachedLegalHtmlText !== null) return cachedLegalHtmlText;
+            try {
+                const res = await fetch("legal.html", { cache: "no-store" });
+                if (!res.ok) return null;
+                const raw = await res.text();
+                if (!raw || !raw.trim()) return null;
+                cachedLegalHtmlText = raw;
+                return raw;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function extractBodyFromHtml(rawHtml) {
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(rawHtml, "text/html");
+                // إزالة السكربتات والأنماط الخارجية حتى لا تطغى على ألوان التطبيق
+                doc.querySelectorAll("script, style, link[rel='stylesheet']").forEach(n => n.remove());
+                const body = doc.body ? doc.body.innerHTML.trim() : "";
+                return body || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function openLegalView(section = "all") {
+            currentLegalSection = section;
+            legalViewActive = true;
+            activeCategoryKey = null;
+
+            document.getElementById("homeView").style.display = "none";
+            document.getElementById("categoryWorkspace").classList.remove("active");
+            const legalWs = document.getElementById("legalWorkspace");
+            legalWs.classList.add("active");
+
+            ["all", "legal", "privacy", "conditions"].forEach(k => {
+                const btn = document.getElementById("legalTab" + k.charAt(0).toUpperCase() + k.slice(1));
+                if (btn) btn.classList.toggle("active", k === section);
+            });
+
+            const box = document.getElementById("legalContentBox");
+            const statusEl = document.getElementById("legalSourceStatus");
+            const isAr = currentLang === "ar";
+
+            const rawFile = await loadExternalLegalFile();
+            const parsedBody = rawFile ? extractBodyFromHtml(rawFile) : null;
+
+            if (parsedBody && section === "all") {
+                box.innerHTML = parsedBody;
+                if (statusEl) {
+                    statusEl.textContent = isAr
+                        ? "المحتوى مستدعى من ملف legal.html ومنسق بهوية التطبيق"
+                        : "Loaded from legal.html & styled for Luxury Deals Store";
+                }
+            } else {
+                const parts = [];
+                if (section === "all" || section === "legal") {
+                    parts.push(isAr ? DEFAULT_LEGAL_CONTENT.legal.htmlAr : DEFAULT_LEGAL_CONTENT.legal.htmlEn);
+                }
+                if (section === "all" || section === "privacy") {
+                    parts.push(isAr ? DEFAULT_LEGAL_CONTENT.privacy.htmlAr : DEFAULT_LEGAL_CONTENT.privacy.htmlEn);
+                }
+                if (section === "all" || section === "conditions") {
+                    parts.push(isAr ? DEFAULT_LEGAL_CONTENT.conditions.htmlAr : DEFAULT_LEGAL_CONTENT.conditions.htmlEn);
+                }
+                box.innerHTML = parts.join("");
+                if (statusEl) {
+                    statusEl.textContent = parsedBody
+                        ? (isAr ? "عرض البند المختار من ملف legal.html" : "Viewing selected section from legal.html")
+                        : (isAr ? "بنود التطبيق القانونية (يتزامن تلقائياً مع legal.html عند رفعه)" : "Store Legal Terms (automatically syncs with legal.html when hosted)");
+                }
+            }
+
+            legalWs.scrollIntoView({ behavior: "smooth" });
         }
 
         function openCategory(catKey) {
@@ -2311,6 +2608,10 @@
                 aboutUs: "ABOUT US",
                 ourServices: "OUR SERVICES",
                 backHome: "← Back to All Categories",
+                legalPageTitle: "Legal & Policies",
+                legalPageSubtitle: "Terms of Service, Privacy Policy & Conditions of Sale",
+                legalTabAll: "All Legal Terms",
+                openRawLegal: "Open legal.html standalone",
                 searchTitle: "Search Luxury Collections",
                 shoppingCart: "Shopping Cart",
                 total: "Total",
@@ -2350,6 +2651,10 @@
                 aboutUs: "من نحن",
                 ourServices: "خدماتنا",
                 backHome: "→ العودة لجميع الأقسام",
+                legalPageTitle: "الشروط القانونية والسياسات",
+                legalPageSubtitle: "الشروط القانونية وسياسة الخصوصية وشروط البيع",
+                legalTabAll: "جميع البنود القانونية",
+                openRawLegal: "فتح ملف legal.html بشكل مستقل",
                 searchTitle: "البحث في المجموعات الفاخرة",
                 shoppingCart: "سلة المشتريات",
                 total: "الإجمالي",
@@ -2375,41 +2680,8 @@
             if (activeCategoryKey) {
                 renderCategoryWorkspace();
             }
-        }
-
-        window.addEventListener("DOMContentLoaded", async () => {
-            safeInitPi();
-            renderCart();
-
-            const wasCallback = await handleOAuthCallback();
-            if (wasCallback) return;
-
-            try {
-                const saved = JSON.parse(sessionStorage.getItem("pi_user") || "null");
-                if (saved && saved.username) {
-                    authenticatedUser = saved;
-                    setAuthLabel("@" + saved.username);
-                }
-            } catch (e) {}
-
-            if (isInsidePiBrowser() && !authenticatedUser) {
-                signInWithPi().catch((err) => console.error("Auto sign-in error:", err));
-            }
-        });
-
-        function addToCart(name, price, btnElement) {
-            const existing = cart.find((item) => item.name === name);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ name, price: Number(price), qty: 1 });
-            }
-            renderCart();
-
-            if (btnElement && btnElement.textContent) {
-                const originalText = btnElement.textContent;
-                btnElement.textContent = currentLang === "ar" ? "تمت الإضافة" : "Added";
-                setTimeout(() => { btnElement.textContent = originalText; }, 800);
+            if (legalViewActive) {
+                openLegalView(currentLegalSection);
             }
         }
 
