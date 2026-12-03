@@ -122,9 +122,7 @@
         .hero-banner-wrapper {
             position: relative;
             width: 100%;
-            min-height: 280px;
-            height: 32vh;
-            max-height: 410px;
+            min-height: 290px;
             overflow: hidden;
             border-bottom: 1px solid var(--border-gold);
             background: radial-gradient(circle at 50% 40%, #2a1149 0%, #10051d 85%);
@@ -134,13 +132,14 @@
         }
 
         .hero-banner-video {
-            position: absolute;
-            inset: 0;
+            position: relative;
+            display: block;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: auto;
+            max-height: 440px;
+            object-fit: contain;
             object-position: center;
-            opacity: 0.86;
+            opacity: 0.9;
             filter: contrast(1.08) brightness(0.96);
             z-index: 1;
             pointer-events: none;
@@ -151,7 +150,7 @@
             inset: 0;
             background: linear-gradient(
                 180deg,
-                rgba(16, 5, 29, 0.58) 0%,
+                rgba(16, 5, 29, 0.56) 0%,
                 rgba(16, 5, 29, 0.14) 50%,
                 rgba(16, 5, 29, 0.84) 100%
             );
@@ -166,7 +165,7 @@
             width: 100%;
             direction: ltr !important;
             unicode-bidi: isolate;
-            padding: 14px 20px 10px;
+            padding: 16px 20px 10px;
             display: grid;
             grid-template-columns: auto 1fr auto;
             align-items: center;
@@ -1289,46 +1288,69 @@
             .products-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
+        /* ============================================================
+           تنسيق خاص بالموبايل فقط:
+           - اسم التطبيق في المنتصف فوق بمسافة علوية مريحة لظهور الفراشة بالكامل
+           - سطر الأزرار تحته: القائمة والبحث على اليسار، واللغة والاتصال والخروج والدخول على اليمين
+           - شارة اسم المستخدم تظهر في سطر مستقل أسفل صف الأزرار عند تسجيل الدخول
+           ============================================================ */
         @media (max-width: 760px) {
             .hero-banner-wrapper {
-                height: auto;
-                min-height: 245px;
-                max-height: 320px;
+                min-height: 250px;
+            }
+            .hero-banner-video {
+                max-height: 290px;
             }
             .top-transparent-header {
-                grid-template-columns: auto minmax(0, 1fr) auto;
-                padding: 10px 10px 6px;
-                gap: 4px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                padding: 36px 12px 8px;
+                row-gap: 8px;
+                column-gap: 6px;
+            }
+            .title-container {
+                order: 1;
+                flex: 0 0 100%;
+                text-align: center;
+                margin-bottom: 2px;
+            }
+            .brand-main-title {
+                font-size: 1.65rem;
+                letter-spacing: 0.3px;
             }
             .header-left-controls {
-                gap: 2px;
+                order: 2;
+                gap: 4px;
             }
             .header-right-controls {
-                gap: 2px;
+                order: 3;
+                gap: 4px;
+            }
+            #piUserBadge {
+                order: 4;
+                flex: 0 0 100%;
+                width: fit-content;
+                max-width: 92vw;
+                margin: 2px auto 0;
+                font-size: 0.74rem;
+                padding: 3px 12px;
             }
             .nav-icon-btn {
-                padding: 4px 5px;
-                font-size: 0.7rem;
-                gap: 3px;
+                padding: 5px 6px;
+                font-size: 0.72rem;
+                gap: 4px;
             }
             .nav-icon-btn svg {
                 width: 17px;
                 height: 17px;
             }
             .lang-circle-btn {
-                min-width: 28px;
-                height: 25px;
-                padding: 0 6px;
-                font-size: 0.66rem;
-            }
-            .pi-user-chip {
-                font-size: 0.65rem;
-                padding: 2px 6px;
-                max-width: 72px;
-            }
-            .brand-main-title {
-                font-size: 1.25rem;
-                letter-spacing: 0.2px;
+                min-width: 30px;
+                height: 26px;
+                padding: 0 7px;
+                font-size: 0.68rem;
             }
             .hero-editorial-caption {
                 padding: 12px 14px 14px;
@@ -1406,8 +1428,6 @@
 
             <!-- يمين الشريط: تسجيل الدخول + تسجيل الخروج + السلة + الهاتف + اللغة -->
             <div class="header-right-controls">
-                <span id="piUserBadge" class="pi-user-chip" style="display:none;"></span>
-
                 <!-- زر تسجيل الدخول بـ Pi -->
                 <button id="piAuthBtn" class="nav-icon-btn" onclick="signInWithPi()" title="Sign in with Pi">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
@@ -1445,6 +1465,9 @@
                 <!-- زر تغيير لغة الموقع: يعرض AR عندما تكون الصفحة بالإنجليزية و EN عندما تكون بالعربية -->
                 <button id="langToggleBtn" class="lang-circle-btn" onclick="toggleLanguage()" title="Switch to Arabic">AR</button>
             </div>
+
+            <!-- شارة اسم المستخدم (تظهر في سطر مستقل أسفل صف الأزرار في الموبايل عند تسجيل الدخول) -->
+            <span id="piUserBadge" class="pi-user-chip" style="display:none;"></span>
         </header>
 
         <!-- نص تحريري أنيق أسفل الفيديو -->
