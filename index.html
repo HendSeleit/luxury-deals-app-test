@@ -30,7 +30,7 @@
         }
 
         header {
-            padding: 28px 20px 18px;
+            padding: 34px 20px 20px;
             text-align: center;
             border-bottom: 1px solid var(--border-gold);
             position: relative;
@@ -39,7 +39,7 @@
         .title-wrapper {
             position: relative;
             display: inline-block;
-            padding: 0 10px;
+            padding: 0 12px;
         }
 
         header h1 { 
@@ -57,53 +57,55 @@
             margin-top: 6px; 
         }
 
-        .luxury-butterfly {
+        /* ============================================================
+           VAN CLEEF STYLE REALISTIC 3D BUTTERFLY ENGINE
+           ============================================================ */
+        .butterfly-stage {
             position: absolute;
             top: 0;
             left: 0;
-            width: 34px;
-            height: auto;
-            z-index: 2;
+            width: 44px;
+            height: 44px;
+            z-index: 10;
             pointer-events: none;
-            transform-origin: center center;
-            animation: 
-                butterflyOrbit 11s ease-in-out infinite,
-                butterflyFlutter 0.45s ease-in-out infinite alternate;
+            perspective: 500px;
+            will-change: transform;
         }
 
-        @keyframes butterflyOrbit {
-            0% {
-                transform: translate(-30px, -18px) rotate(-15deg) scale(0.95);
-            }
-            18% {
-                transform: translate(90px, -28px) rotate(18deg) scale(1.08);
-            }
-            36% {
-                transform: translate(230px, 8px) rotate(25deg) scale(1);
-            }
-            50% {
-                transform: translate(275px, -14px) rotate(-12deg) scale(0.82);
-            }
-            72% {
-                transform: translate(275px, -14px) rotate(-12deg) scale(0.82);
-            }
-            86% {
-                transform: translate(110px, 22px) rotate(-25deg) scale(1.05);
-            }
-            100% {
-                transform: translate(-30px, -18px) rotate(-15deg) scale(0.95);
-            }
+        .butterfly-body {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            will-change: transform;
         }
 
-        @keyframes butterflyFlutter {
-            0% {
-                filter: drop-shadow(0 0 4px rgba(240, 198, 108, 0.4));
-                margin-top: 0px;
-            }
-            100% {
-                filter: drop-shadow(0 0 10px rgba(240, 198, 108, 0.85));
-                margin-top: -3px;
-            }
+        .wing {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform-origin: 50% 50%;
+            will-change: transform;
+        }
+
+        /* قص الصورة لنصفين (جناح أيسر وجناح أيمن) لرفرفة ثلاثية الأبعاد حقيقية */
+        .wing-left {
+            clip-path: polygon(0% 0%, 50.5% 0%, 50.5% 100%, 0% 100%);
+        }
+
+        .wing-right {
+            clip-path: polygon(49.5% 0%, 100% 0%, 100% 100%, 49.5% 100%);
+        }
+
+        .wing img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
         }
 
         .top-actions {
@@ -310,25 +312,27 @@
         }
         @media (max-width: 480px) {
             header h1 { font-size: 1.65rem; }
-            .luxury-butterfly { width: 28px; }
-            @keyframes butterflyOrbit {
-                0% { transform: translate(-20px, -15px) rotate(-15deg) scale(0.95); }
-                20% { transform: translate(75px, -24px) rotate(18deg) scale(1.05); }
-                38% { transform: translate(190px, 6px) rotate(25deg) scale(1); }
-                50% { transform: translate(225px, -12px) rotate(-12deg) scale(0.82); }
-                72% { transform: translate(225px, -12px) rotate(-12deg) scale(0.82); }
-                86% { transform: translate(90px, 18px) rotate(-25deg) scale(1.05); }
-                100% { transform: translate(-20px, -15px) rotate(-15deg) scale(0.95); }
-            }
+            .butterfly-stage { width: 36px; height: 36px; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="title-wrapper">
-            <h1>Luxury Deals Store</h1>
-            <img src="media/—Pngtree—golden butterfly a luxurious sparkle_20328151.png" alt="Golden Butterfly" class="luxury-butterfly">
+        <div class="title-wrapper" id="brandTitleWrapper">
+            <h1 id="brandTitleText">Luxury Deals Store</h1>
+            
+            <!-- الفراشة ثلاثية الأبعاد مقسمة لجناحين لرفرفة حقيقية -->
+            <div class="butterfly-stage" id="butterflyStage" aria-hidden="true">
+                <div class="butterfly-body" id="butterflyBody">
+                    <div class="wing wing-left" id="wingLeft">
+                        <img src="media/—Pngtree—golden butterfly a luxurious sparkle_20328151.png" alt="">
+                    </div>
+                    <div class="wing wing-right" id="wingRight">
+                        <img src="media/—Pngtree—golden butterfly a luxurious sparkle_20328151.png" alt="">
+                    </div>
+                </div>
+            </div>
         </div>
         <p>Curated luxury deals with Pi</p>
     </header>
@@ -410,11 +414,182 @@
     </footer>
 
     <script>
+        /* ============================================================
+           ORGANIC BUTTERFLY PHYSICS & 3D WING FLUTTER (Van Cleef Style)
+           ============================================================ */
+        (function initOrganicButterfly() {
+            const stage = document.getElementById("butterflyStage");
+            const bodyEl = document.getElementById("butterflyBody");
+            const wingL = document.getElementById("wingLeft");
+            const wingR = document.getElementById("wingRight");
+            const titleEl = document.getElementById("brandTitleText");
+
+            if (!stage || !bodyEl || !wingL || !wingR || !titleEl) return;
+
+            let startTime = performance.now();
+            const CYCLE_DURATION = 13500; // 13.5 ثانية للدورة الكاملة (طيران + هبوط + تنفس + إقلاع)
+
+            // حساب موقع الهبوط بدقة على حرف 'e' في نهاية كلمة Store مهما كان حجم الشاشة
+            function getPerchTarget() {
+                const w = titleEl.offsetWidth || 280;
+                const h = titleEl.offsetHeight || 40;
+                return {
+                    x: w - 18,
+                    y: -h * 0.42
+                };
+            }
+
+            // منحنيات Cubic Bezier لمسار طيران طبيعي غير خطي
+            function cubicBezier(p0, p1, p2, p3, t) {
+                const u = 1 - t;
+                const tt = t * t;
+                const uu = u * u;
+                const uuu = uu * u;
+                const ttt = tt * t;
+                return uuu * p0 + 3 * uu * t * p1 + 3 * u * tt * p2 + ttt * p3;
+            }
+
+            function easeInOutSine(x) {
+                return -(Math.cos(Math.PI * x) - 1) / 2;
+            }
+
+            function easeOutCubic(x) {
+                return 1 - Math.pow(1 - x, 3);
+            }
+
+            function easeInCubic(x) {
+                return x * x * x;
+            }
+
+            let prevX = -40;
+            let prevY = -20;
+            let smoothHeading = 0;
+
+            function animate(now) {
+                const elapsed = (now - startTime) % CYCLE_DURATION;
+                const progress = elapsed / CYCLE_DURATION;
+                const w = titleEl.offsetWidth || 280;
+                const perch = getPerchTarget();
+
+                let x = 0, y = 0;
+                let flapSpeed = 14;     // سرعة الرفرفة
+                let flapAmplitude = 68; // زاوية فتح وغلق الجناح بالدرجات
+                let pitchTilt = 18;     // ميلان الجسم للأمام
+                let scale = 1;
+                let isPerched = false;
+
+                // المرحلة 1 (0% -> 42%): التحليق في الهواء في مسار منحني مزدوج فوق وحول الاسم
+                if (progress < 0.42) {
+                    const t = easeInOutSine(progress / 0.42);
+                    // مسار منحني يبدأ من اليسار، يرتفع، ينخفض قليلاً، ثم يستعد للهبوط
+                    const p0x = -45, p0y = -15;
+                    const p1x = w * 0.35, p1y = -58;
+                    const p2x = w * 1.18, p2y = 18;
+                    const p3x = perch.x + 22, p3y = perch.y - 26;
+
+                    x = cubicBezier(p0x, p1x, p2x, p3x, t);
+                    y = cubicBezier(p0y, p1y, p2y, p3y, t);
+
+                    // إضافة تموج طبيعي ناتج عن ضربات الأجنحة في الهواء
+                    y += Math.sin(now * 0.014) * 3.5;
+                    flapSpeed = 15 + Math.sin(now * 0.003) * 2.5;
+                    flapAmplitude = 66;
+                    scale = 0.96 + Math.sin(t * Math.PI) * 0.1;
+                }
+                // المرحلة 2 (42% -> 53%): التباطؤ والرفرفة السريعة للهبوط برفق على الكلمة
+                else if (progress < 0.53) {
+                    const t = easeOutCubic((progress - 0.42) / 0.11);
+                    const startX = perch.x + 22;
+                    const startY = perch.y - 26;
+
+                    x = startX + (perch.x - startX) * t;
+                    y = startY + (perch.y - startY) * t;
+
+                    // تزداد سرعة الرفرفة لحظة التوازن قبل ملامسة الحرف ثم تهدأ
+                    flapSpeed = 19 * (1 - t * 0.65);
+                    flapAmplitude = 66 * (1 - t * 0.45);
+                    scale = 0.96 - t * 0.14;
+                }
+                // المرحلة 3 (53% -> 76%): الوقوف على الكلمة مع حركة تنفس بطيئة للجناحين (مثل الفراشة الحقيقية)
+                else if (progress < 0.76) {
+                    isPerched = true;
+                    x = perch.x;
+                    y = perch.y;
+                    scale = 0.82;
+
+                    // وهي واقفة، تفتح وتغلق جناحيها ببطء شديد وبنعومة
+                    const breathT = (progress - 0.53) / 0.23;
+                    const slowBreath = Math.sin(breathT * Math.PI * 2.5);
+                    // زاوية الجناح تتحرك ببطء بين 15 و 48 درجة
+                    const baseAngle = 32 + slowBreath * 18;
+                    wingL.style.transform = `rotateY(${baseAngle}deg)`;
+                    wingR.style.transform = `rotateY(${-baseAngle}deg)`;
+                    bodyEl.style.transform = `rotateX(22deg) rotateZ(-14deg)`;
+                }
+                // المرحلة 4 (76% -> 100%): الإقلاع برشاقة والعودة في قوس سفلي ناعم
+                else {
+                    const t = easeInOutSine((progress - 0.76) / 0.24);
+                    const p0x = perch.x, p0y = perch.y;
+                    const p1x = perch.x + 15, p1y = perch.y - 32;
+                    const p2x = w * 0.45, p2y = 26;
+                    const p3x = -45, p3y = -15;
+
+                    x = cubicBezier(p0x, p1x, p2x, p3x, t);
+                    y = cubicBezier(p0y, p1y, p2y, p3y, t);
+                    y += Math.sin(now * 0.015) * 3;
+
+                    flapSpeed = 16.5;
+                    flapAmplitude = 68;
+                    scale = 0.82 + easeInCubic(t) * 0.14;
+                }
+
+                // حساب اتجاه حركة الفراشة لتدور بجسمها نحو مسار طيرانها تلقائياً
+                if (!isPerched) {
+                    const dx = x - prevX;
+                    const dy = y - prevY;
+                    if (Math.hypot(dx, dy) > 0.05) {
+                        // تحويل متجه السرعة إلى زاوية دوران ناعمة
+                        let targetAngle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+                        // تنعيم الدوران لتجنب أي اهتزاز مفاجئ
+                        let diff = targetAngle - smoothHeading;
+                        while (diff < -180) diff += 360;
+                        while (diff > 180) diff -= 360;
+                        smoothHeading += diff * 0.12;
+                    }
+
+                    // حساب زاوية رفرفة الأجنحة ثلاثية الأبعاد
+                    const flapWave = Math.sin(now * 0.001 * flapSpeed * Math.PI);
+                    // الجناح ينطوي للأعلى أكثر مما ينزل للأسفل (محاكاة فيزياء طيران الفراشة)
+                    const wingAngle = flapWave > 0 
+                        ? flapWave * flapAmplitude 
+                        : flapWave * (flapAmplitude * 0.45);
+
+                    wingL.style.transform = `rotateY(${wingAngle}deg)`;
+                    wingR.style.transform = `rotateY(${-wingAngle}deg)`;
+                    bodyEl.style.transform = `rotateX(${pitchTilt}deg) rotateZ(${smoothHeading * 0.35}deg)`;
+                } else {
+                    smoothHeading = -25;
+                }
+
+                stage.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+
+                prevX = x;
+                prevY = y;
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        })();
+
+        /* ============================================================
+           CONFIG - Configured for Luxury Deals Store
+           ============================================================ */
         const PI_CLIENT_ID = "fwnAJNdKh6gUjNl9SAXNHrKw9wwbvlxwKPfrg2di-_8";
         const PI_REDIRECT_URI = "https://luxury-deals-app-test.vercel.app/";
         const PI_SANDBOX = false;
         const PI_EXTERNAL_SCOPES = "username wallet_address";
         const SYNC_CHANNEL = "pi_a2u_pioneers_sync_948271";
+        /* ============================================================ */
 
         let authenticatedUser = null;
         let accessToken = null;
