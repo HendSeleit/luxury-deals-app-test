@@ -26,15 +26,85 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
         header {
-            padding: 24px 20px 18px;
+            padding: 28px 20px 18px;
             text-align: center;
             border-bottom: 1px solid var(--border-gold);
+            position: relative;
         }
-        header h1 { color: var(--gold); font-size: 2rem; font-weight: 700; letter-spacing: 0.5px; }
-        header p { color: var(--text-muted); font-size: 0.95rem; margin-top: 6px; }
+
+        .title-wrapper {
+            position: relative;
+            display: inline-block;
+            padding: 0 10px;
+        }
+
+        header h1 { 
+            color: var(--gold); 
+            font-size: 2rem; 
+            font-weight: 700; 
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header p { 
+            color: var(--text-muted); 
+            font-size: 0.95rem; 
+            margin-top: 6px; 
+        }
+
+        .luxury-butterfly {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 34px;
+            height: auto;
+            z-index: 2;
+            pointer-events: none;
+            transform-origin: center center;
+            animation: 
+                butterflyOrbit 11s ease-in-out infinite,
+                butterflyFlutter 0.45s ease-in-out infinite alternate;
+        }
+
+        @keyframes butterflyOrbit {
+            0% {
+                transform: translate(-30px, -18px) rotate(-15deg) scale(0.95);
+            }
+            18% {
+                transform: translate(90px, -28px) rotate(18deg) scale(1.08);
+            }
+            36% {
+                transform: translate(230px, 8px) rotate(25deg) scale(1);
+            }
+            50% {
+                transform: translate(275px, -14px) rotate(-12deg) scale(0.82);
+            }
+            72% {
+                transform: translate(275px, -14px) rotate(-12deg) scale(0.82);
+            }
+            86% {
+                transform: translate(110px, 22px) rotate(-25deg) scale(1.05);
+            }
+            100% {
+                transform: translate(-30px, -18px) rotate(-15deg) scale(0.95);
+            }
+        }
+
+        @keyframes butterflyFlutter {
+            0% {
+                filter: drop-shadow(0 0 4px rgba(240, 198, 108, 0.4));
+                margin-top: 0px;
+            }
+            100% {
+                filter: drop-shadow(0 0 10px rgba(240, 198, 108, 0.85));
+                margin-top: -3px;
+            }
+        }
 
         .top-actions {
             max-width: 1140px;
@@ -238,12 +308,28 @@
         @media (max-width: 900px) {
             .showcase { grid-template-columns: 1fr; max-width: 460px; }
         }
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.65rem; }
+            .luxury-butterfly { width: 28px; }
+            @keyframes butterflyOrbit {
+                0% { transform: translate(-20px, -15px) rotate(-15deg) scale(0.95); }
+                20% { transform: translate(75px, -24px) rotate(18deg) scale(1.05); }
+                38% { transform: translate(190px, 6px) rotate(25deg) scale(1); }
+                50% { transform: translate(225px, -12px) rotate(-12deg) scale(0.82); }
+                72% { transform: translate(225px, -12px) rotate(-12deg) scale(0.82); }
+                86% { transform: translate(90px, 18px) rotate(-25deg) scale(1.05); }
+                100% { transform: translate(-20px, -15px) rotate(-15deg) scale(0.95); }
+            }
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Luxury Deals Store</h1>
+        <div class="title-wrapper">
+            <h1>Luxury Deals Store</h1>
+            <img src="media/—Pngtree—golden butterfly a luxurious sparkle_20328151.png" alt="Golden Butterfly" class="luxury-butterfly">
+        </div>
         <p>Curated luxury deals with Pi</p>
     </header>
 
@@ -324,15 +410,11 @@
     </footer>
 
     <script>
-        /* ============================================================
-           CONFIG - Configured for Luxury Deals Store
-           ============================================================ */
         const PI_CLIENT_ID = "fwnAJNdKh6gUjNl9SAXNHrKw9wwbvlxwKPfrg2di-_8";
         const PI_REDIRECT_URI = "https://luxury-deals-app-test.vercel.app/";
         const PI_SANDBOX = false;
         const PI_EXTERNAL_SCOPES = "username wallet_address";
         const SYNC_CHANNEL = "pi_a2u_pioneers_sync_948271";
-        /* ============================================================ */
 
         let authenticatedUser = null;
         let accessToken = null;
@@ -355,7 +437,6 @@
             return false;
         }
 
-        /* ---------- small UI helpers ---------- */
         function setAuthLabel(text) {
             const el = document.getElementById("piAuthLabel");
             if (el) el.textContent = text;
@@ -392,7 +473,6 @@
             if (event.target && event.target.id === id) closeModal(id);
         }
 
-        /* ---------- Pi identity ---------- */
         async function fetchMe(token) {
             const res = await fetch("https://api.minepi.com/v2/me", {
                 headers: { Authorization: "Bearer " + token }
@@ -401,7 +481,6 @@
             return res.json();
         }
 
-        /* ---------- Sign in: ordinary browser (OAuth implicit flow) ---------- */
         function startExternalSignIn() {
             const state = crypto.randomUUID();
             sessionStorage.setItem("pi_oauth_state", state);
@@ -449,7 +528,6 @@
             return true;
         }
 
-        /* ---------- Sign in: inside Pi Browser (Pi SDK) ---------- */
         async function signInWithPi() {
             if (isAuthenticating) return authenticatedUser;
 
@@ -505,7 +583,6 @@
             }
         });
 
-        /* ---------- Cart ---------- */
         function addToCart(name, price, btnElement) {
             const existing = cart.find((item) => item.name === name);
             if (existing) {
@@ -560,7 +637,6 @@
             openModal("cartModal");
         }
 
-        /* ---------- Payments (Pi Browser only) ---------- */
         function onIncompletePaymentFound(payment) {
             console.log("Incomplete payment found:", payment);
             if (payment && payment.identifier) {
