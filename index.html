@@ -366,9 +366,11 @@
 
     <header>
         <div class="title-container">
-            <h1><span class="perch-point" id="perchStart">L</span>uxury Deals Stor<span class="perch-point" id="perchEnd">e</span></h1>
+            <h1><span class="perch-point" id="perchL">L</span>uxury <span class="perch-point" id="perchD">D</span>eals Stor<span class="perch-point" id="perchE">e</span></h1>
         </div>
         <p id="subTagline">Curated luxury deals with Pi</p>
+    </header>
+
     <div class="top-actions">
         <button id="piAuthBtn" class="pi-auth-btn" onclick="signInWithPi()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -447,18 +449,26 @@
 
     <script>
         /* ============================================================
-           محرك الفراشة (تثبيت زاوية 45 درجة + لمس L و e + مسار علوي وسفلي بطيء)
+           محرك الفراشة (تثبيت زاوية 45 درجة + لمس دقيق + مسار غير منتظم)
            ============================================================ */
         (function initButterfly() {
             const butterfly = document.getElementById("realButterfly");
-            const perchStart = document.getElementById("perchStart");
-            const perchEnd = document.getElementById("perchEnd");
+            const perchL = document.getElementById("perchL");
+            const perchD = document.getElementById("perchD");
+            const perchE = document.getElementById("perchE");
             const subTagline = document.getElementById("subTagline");
             const wings = document.querySelectorAll(".wing");
-            if (!butterfly || !perchStart || !perchEnd) return;
+            if (!butterfly || !perchL || !perchD || !perchE) return;
+
+            const perchTargets = [
+                { el: perchL, isLower: false, restAngle: 12 },
+                { el: perchD, isLower: false, restAngle: -8 },
+                { el: perchE, isLower: true,  restAngle: -14 }
+            ];
 
             const imgSrc = "media/—Pngtree—golden butterfly a luxurious sparkle_20328151.png";
 
+            // تصحيح زاوية الصورة (45 درجة) لجعل محور الجسم عمودياً قبل تقسيم الجناحين
             const img = new Image();
             img.src = imgSrc;
             img.onload = function () {
@@ -479,27 +489,18 @@
                 wings.forEach(w => { w.style.backgroundImage = `url("${imgSrc}")`; });
             };
 
-            function getExactLetterTouch(index) {
-                const el = index === 0 ? perchStart : perchEnd;
+            // قياس قمة الحرف الفعلية بدقة (للحروف الكبيرة والصغيرة) لكي تلمس الفراشة الحرف فعلياً
+            function getExactLetterTouch(targetObj) {
+                const el = targetObj.el;
                 const rect = el.getBoundingClientRect();
                 const bW = butterfly.offsetWidth || 34;
                 const bH = butterfly.offsetHeight || 34;
 
-                const topOffset = index === 0 ? rect.height * 0.14 : rect.height * 0.34;
+                // إزالة الفراغ العلوي للخط لملامسة رأس الحرف مباشرة
+                const topOffset = targetObj.isLower ? rect.height * 0.43 : rect.height * 0.21;
                 return {
                     x: rect.left + rect.width * 0.5 - bW * 0.48,
-                    y: rect.top + topOffset - bH * 0.56
-                };
-            }
-
-            function getBelowTaglinePoint() {
-                const pStart = getExactLetterTouch(0);
-                const pEnd = getExactLetterTouch(1);
-                const midX = (pStart.x + pEnd.x) / 2;
-                const tagRect = subTagline ? subTagline.getBoundingClientRect() : { bottom: pStart.y + 58 };
-                return {
-                    x: midX,
-                    y: tagRect.bottom + 8
+                    y: rect.top + topOffset - bH * 0.48
                 };
             }
 
@@ -519,17 +520,57 @@
                 return -(Math.cos(Math.PI * t) - 1) / 2;
             }
 
+            // توليد مسار غير منتظم ومتغير في كل رحلة لمنع الدوران المتكرر
+            function createIrregularFlight(startPos, endTarget) {
+                const endPos = getExactLetterTouch(endTarget);
+                const pL = getExactLetterTouch(perchTargets[0]);
+                const pE = getExactLetterTouch(perchTargets[2]);
+                const tagRect = subTagline ? subTagline.getBoundingClientRect() : { bottom: pL.y + 56 };
+
+                const minX = pL.x - 22;
+                const maxX = pE.x + 22;
+                const randX1 = minX + Math.random() * (maxX - minX);
+                const randX2 = minX + Math.random() * (maxX - minX);
+
+                // اختيار ارتفاع عشوائي: إما المرور أسفل الجملة السفلية أو التموج بين العنوان والجملة أو التحليق المنخفض فوق الاسم
+                const routeMode = Math.random();
+                let y1, y2;
+
+                if (routeMode < 0.42) {
+                    // النزول أسفل جملة Curated luxury deals with Pi ثم الصعود للحرف
+                    y1 = tagRect.bottom + 6 + Math.random() * 10;
+                    y2 = tagRect.bottom + 4 + Math.random() * 10;
+                } else if (routeMode < 0.75) {
+                    // التموج حول الكلمات والجملة السفلية (نزول ثم صعود أو العكس)
+                    y1 = pL.y - 18 - Math.random() * 12;
+                    y2 = tagRect.bottom + 6 + Math.random() * 8;
+                } else {
+                    // التحليق الهادئ فوق الكلمات
+                    y1 = pL.y - 22 - Math.random() * 12;
+                    y2 = pL.y - 16 - Math.random() * 10;
+                }
+
+                return {
+                    p0: startPos,
+                    c1: { x: randX1, y: y1 },
+                    c2: { x: randX2, y: y2 },
+                    endTarget: endTarget,
+                    duration: 8500 + Math.random() * 2500, // سرعة بطيئة وهادئة
+                    waveFreq: 2 + Math.floor(Math.random() * 2),
+                    waveAmp: 2 + Math.random() * 2
+                };
+            }
+
             let state = "PERCHED";
-            let currentTarget = 0;
+            let currentTargetIndex = 0;
+            let currentFlight = null;
             let phaseTime = 0;
+            let perchDuration = 4200;
             let lastTimestamp = null;
 
-            const PERCH_DURATION = 4500;
-            const FLIGHT_DURATION = 9500;
-
             setTimeout(() => {
-                const startPos = getExactLetterTouch(0);
-                butterfly.style.transform = `translate3d(${startPos.x.toFixed(2)}px, ${startPos.y.toFixed(2)}px, 0) rotate(12deg)`;
+                const startPos = getExactLetterTouch(perchTargets[0]);
+                butterfly.style.transform = `translate3d(${startPos.x.toFixed(2)}px, ${startPos.y.toFixed(2)}px, 0) rotate(${perchTargets[0].restAngle}deg)`;
                 butterfly.classList.add("perched");
                 butterfly.style.opacity = "1";
             }, 300);
@@ -540,60 +581,52 @@
                 lastTimestamp = timestamp;
                 phaseTime += dt;
 
-                const pL = getExactLetterTouch(0);
-                const pE = getExactLetterTouch(1);
-                const pBelow = getBelowTaglinePoint();
-
                 if (state === "PERCHED") {
                     butterfly.classList.add("perched");
-                    const perchPos = currentTarget === 0 ? pL : pE;
-                    const restAngle = currentTarget === 0 ? 12 : -14;
-                    butterfly.style.transform = `translate3d(${perchPos.x.toFixed(2)}px, ${perchPos.y.toFixed(2)}px, 0) rotate(${restAngle}deg)`;
+                    const targetObj = perchTargets[currentTargetIndex];
+                    const perchPos = getExactLetterTouch(targetObj);
+                    butterfly.style.transform = `translate3d(${perchPos.x.toFixed(2)}px, ${perchPos.y.toFixed(2)}px, 0) rotate(${targetObj.restAngle}deg)`;
 
-                    if (phaseTime >= PERCH_DURATION) {
+                    if (phaseTime >= perchDuration) {
+                        // اختيار حرف مختلف عشوائياً للوقوف عليه
+                        let nextIndex = Math.floor(Math.random() * perchTargets.length);
+                        if (nextIndex === currentTargetIndex) {
+                            nextIndex = (currentTargetIndex + 1) % perchTargets.length;
+                        }
+                        currentFlight = createIrregularFlight(perchPos, perchTargets[nextIndex]);
+                        currentTargetIndex = nextIndex;
                         state = "FLYING";
                         phaseTime = 0;
                         butterfly.classList.remove("perched");
                     }
 
-                } else if (state === "FLYING") {
-                    const rawT = Math.min(phaseTime / FLIGHT_DURATION, 1);
+                } else if (state === "FLYING" && currentFlight) {
+                    const rawT = Math.min(phaseTime / currentFlight.duration, 1);
                     const t = easeInOutSine(rawT);
-
-                    let pos, nextPos;
                     const lookAheadT = Math.min(easeInOutSine(Math.min(rawT + 0.015, 1)), 1);
 
-                    if (currentTarget === 0) {
-                        const c1 = { x: pL.x - 15, y: pBelow.y + 6 };
-                        const c2 = { x: pE.x + 20, y: pBelow.y + 6 };
-                        pos = cubicBezier(t, pL, c1, c2, pE);
-                        nextPos = cubicBezier(lookAheadT, pL, c1, c2, pE);
-                    } else {
-                        const topY = pL.y - 28;
-                        const c1 = { x: pE.x + 15, y: topY };
-                        const c2 = { x: pL.x - 15, y: topY };
-                        pos = cubicBezier(t, pE, c1, c2, pL);
-                        nextPos = cubicBezier(lookAheadT, pE, c1, c2, pL);
-                    }
+                    // تحديث إحداثيات نقطة الهبوط باستمرار لضمان الدقة حتى لو تغير حجم الشاشة أو تم التمرير
+                    const liveEndPos = getExactLetterTouch(currentFlight.endTarget);
 
-                    const waveY = Math.sin(rawT * Math.PI * 3) * 2.5 * Math.sin(rawT * Math.PI);
+                    const pos = cubicBezier(t, currentFlight.p0, currentFlight.c1, currentFlight.c2, liveEndPos);
+                    const nextPos = cubicBezier(lookAheadT, currentFlight.p0, currentFlight.c1, currentFlight.c2, liveEndPos);
+
+                    const waveY = Math.sin(rawT * Math.PI * currentFlight.waveFreq) * currentFlight.waveAmp * Math.sin(rawT * Math.PI);
                     const dx = nextPos.x - pos.x;
                     const dy = nextPos.y - pos.y;
                     let flightAngle = Math.atan2(dy, dx) * (180 / Math.PI) * 0.25;
 
-                    const nextTarget = currentTarget === 0 ? 1 : 0;
-                    const endAngle = nextTarget === 0 ? 12 : -14;
-                    if (rawT > 0.75) {
-                        const blend = (rawT - 0.75) / 0.25;
-                        flightAngle = flightAngle * (1 - blend) + endAngle * blend;
+                    if (rawT > 0.78) {
+                        const blend = (rawT - 0.78) / 0.22;
+                        flightAngle = flightAngle * (1 - blend) + currentFlight.endTarget.restAngle * blend;
                     }
 
                     butterfly.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${(pos.y + waveY).toFixed(2)}px, 0) rotate(${flightAngle.toFixed(2)}deg)`;
 
                     if (rawT >= 1) {
-                        currentTarget = nextTarget;
                         state = "PERCHED";
                         phaseTime = 0;
+                        perchDuration = 3800 + Math.random() * 2000;
                         butterfly.classList.add("perched");
                     }
                 }
