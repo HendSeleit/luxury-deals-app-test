@@ -144,6 +144,137 @@
             align-items: center;
             gap: 8px;
             justify-self: start;
+            position: relative;
+        }
+
+        /* شريط البحث المنسدل الاحترافي في نفس مكان أيقونة السيرش */
+        .inline-search-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .inline-search-bar {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            background: rgba(20, 7, 38, 0.96);
+            border: 1px solid var(--border-gold-strong);
+            border-radius: 999px;
+            padding: 4px 10px 4px 12px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            width: 225px;
+            max-width: 58vw;
+            transition: all 0.2s ease;
+        }
+
+        .inline-search-bar.open {
+            display: inline-flex;
+        }
+
+        .inline-search-input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .inline-search-input::placeholder {
+            color: rgba(200, 189, 214, 0.7);
+        }
+
+        .inline-search-clear {
+            background: transparent;
+            border: none;
+            color: var(--gold-bright);
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 2px;
+        }
+
+        .inline-search-suggestions {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 310px;
+            max-width: 86vw;
+            max-height: 300px;
+            overflow-y: auto;
+            background: #150726;
+            border: 1px solid var(--border-gold-strong);
+            border-radius: 14px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
+            z-index: 1250;
+            display: none;
+            padding: 6px;
+            text-align: left;
+            direction: ltr;
+        }
+
+        .inline-search-suggestions.open {
+            display: block;
+        }
+
+        .search-suggestion-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.18s ease;
+            border-bottom: 1px solid rgba(212, 166, 74, 0.1);
+        }
+
+        .search-suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-suggestion-item:hover {
+            background: rgba(212, 166, 74, 0.16);
+        }
+
+        .search-suggestion-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(212, 166, 74, 0.25);
+        }
+
+        .search-suggestion-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .search-suggestion-name {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .search-suggestion-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .search-suggestion-price {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            white-space: nowrap;
         }
 
         .header-right-controls {
@@ -293,13 +424,14 @@
             position: relative;
             display: block;
             width: 100%;
-            height: auto;
-            min-height: 195px;
+            height: 220px;
             object-fit: cover;
             object-position: center 22%;
-            opacity: 0.86;
+            opacity: 1;
             filter: contrast(1.05) brightness(0.76);
             transform: translateZ(0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
             will-change: transform;
             z-index: 1;
             pointer-events: none;
@@ -1416,6 +1548,18 @@
                 width: 17px;
                 height: 17px;
             }
+            .inline-search-bar {
+                width: 162px;
+                max-width: 46vw;
+                padding: 3px 8px;
+            }
+            .inline-search-input {
+                font-size: 0.74rem;
+            }
+            .inline-search-suggestions {
+                width: 270px;
+                max-width: 90vw;
+            }
             .lang-circle-btn {
                 min-width: 30px;
                 height: 26px;
@@ -1437,17 +1581,14 @@
             .category-card-title { font-size: 1.55rem; }
             [dir="rtl"] .category-card-title { font-size: 1.32rem; }
             .category-card-desc { font-size: 0.8rem; }
-            .trust-banner-section { padding: 36px 18px; margin-top: 24px; }
-            .trust-banner-content h2 { font-size: 1.38rem; }
-            .newsletter-form { flex-direction: column; }
             .products-grid { grid-template-columns: 1fr; }
-            #realButterfly { width: 28px; height: 28px; }
+            .newsletter-form { flex-direction: column; gap: 16px; }
+            .legal-document-card { padding: 20px 16px; }
         }
     </style>
 </head>
 <body>
-
-    <!-- نظام الفراشة ثلاثية الأبعاد المعتمد -->
+    <!-- الفراشة ثلاثية الأبعاد المعتمدة (حركة ورفرفة وأجنحة بدون أي تغيير) -->
     <div id="realButterfly" aria-hidden="true">
         <div class="butterfly-body-3d">
             <div class="wing wing-left"></div>
@@ -1457,7 +1598,7 @@
 
     <!-- الشريط العلوي -->
     <header class="top-transparent-header" dir="ltr">
-        <!-- يسار الشريط: الثلاث شرطات + زر البحث -->
+        <!-- يسار الشريط: الثلاث شرطات + شريط البحث المنسدل في نفس مكان الأيقونة -->
         <div class="header-left-controls">
             <button class="nav-icon-btn" onclick="openSideDrawer()" aria-label="Menu">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
@@ -1467,13 +1608,33 @@
                 </svg>
             </button>
 
-            <button class="nav-icon-btn" onclick="openSearchModal()" aria-label="Search">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
-                </svg>
-                <span data-i18n="search">SEARCH</span>
-            </button>
+            <div class="inline-search-wrapper" id="inlineSearchWrapper">
+                <button id="inlineSearchTriggerBtn" class="nav-icon-btn" type="button" onclick="toggleInlineSearch(event)" aria-label="Search">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+                    </svg>
+                    <span data-i18n="search">SEARCH</span>
+                </button>
+
+                <div id="inlineSearchBar" class="inline-search-bar" onclick="event.stopPropagation()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-bright); flex-shrink: 0;">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+                    </svg>
+                    <input
+                        id="inlineSearchInput"
+                        type="text"
+                        class="inline-search-input"
+                        placeholder="Search products..."
+                        oninput="updateInlineSuggestions()"
+                        onfocus="updateInlineSuggestions()"
+                    >
+                    <button type="button" class="inline-search-clear" onclick="closeInlineSearch()" aria-label="Close search">&times;</button>
+                </div>
+
+                <div id="inlineSearchSuggestions" class="inline-search-suggestions" onclick="event.stopPropagation()"></div>
+            </div>
         </div>
 
         <!-- منتصف الشريط: اسم التطبيق مع نقاط هبوط الفراشة المعتمدة -->
@@ -1530,6 +1691,7 @@
         <video
             id="heroBannerVideo"
             class="hero-banner-video"
+            poster="media/image_2f28c66c.jpeg"
             autoplay
             loop
             muted
@@ -2630,14 +2792,122 @@
         }
 
         function openSearchModal() {
-            openModal("searchModal");
-            const input = document.getElementById("globalSearchInput");
+            toggleInlineSearch();
+        }
+
+        function toggleInlineSearch(event) {
+            if (event) event.stopPropagation();
+            const bar = document.getElementById("inlineSearchBar");
+            const trigger = document.getElementById("inlineSearchTriggerBtn");
+            const input = document.getElementById("inlineSearchInput");
+            const suggestions = document.getElementById("inlineSearchSuggestions");
+            if (!bar || !trigger) return;
+
+            const isOpen = bar.classList.contains("open");
+            if (isOpen) {
+                closeInlineSearch();
+                return;
+            }
+
+            bar.classList.add("open");
+            trigger.style.display = "none";
+            if (suggestions) suggestions.classList.add("open");
             if (input) {
                 input.value = "";
-                input.focus();
+                updateInlineSuggestions();
+                setTimeout(() => input.focus(), 20);
             }
-            runGlobalSearch();
         }
+
+        function closeInlineSearch() {
+            const bar = document.getElementById("inlineSearchBar");
+            const trigger = document.getElementById("inlineSearchTriggerBtn");
+            const suggestions = document.getElementById("inlineSearchSuggestions");
+            if (bar) bar.classList.remove("open");
+            if (suggestions) suggestions.classList.remove("open");
+            if (trigger) trigger.style.display = "inline-flex";
+        }
+
+        function getAllSellableItems() {
+            const allItems = [];
+            Object.keys(STORE_DATA).forEach(catKey => {
+                const cat = STORE_DATA[catKey];
+                cat.items.forEach((item, idx) => {
+                    allItems.push({
+                        ...item,
+                        catKey,
+                        itemIndex: idx,
+                        catName: currentLang === "ar" ? cat.titleAr : cat.titleEn
+                    });
+                });
+            });
+            return allItems;
+        }
+
+        function updateInlineSuggestions() {
+            const input = document.getElementById("inlineSearchInput");
+            const suggestionsBox = document.getElementById("inlineSearchSuggestions");
+            if (!input || !suggestionsBox) return;
+
+            const q = input.value.trim().toLowerCase();
+            const allItems = getAllSellableItems();
+
+            const matches = q
+                ? allItems.filter(it =>
+                    it.name.toLowerCase().includes(q) ||
+                    (it.brand && it.brand.toLowerCase().includes(q)) ||
+                    (it.country && it.country.toLowerCase().includes(q)) ||
+                    (it.subtype && it.subtype.toLowerCase().includes(q)) ||
+                    (it.propType && it.propType.toLowerCase().includes(q)) ||
+                    (it.desc && it.desc.toLowerCase().includes(q))
+                )
+                : allItems.slice(0, 6);
+
+            suggestionsBox.classList.add("open");
+
+            if (matches.length === 0) {
+                suggestionsBox.innerHTML = `<div style="padding:12px; font-size:0.78rem; color:var(--text-muted); text-align:center;">${currentLang === "ar" ? "لا توجد منتجات مطابقة" : "No matching products found"}</div>`;
+                return;
+            }
+
+            suggestionsBox.innerHTML = matches.slice(0, 7).map(it => `
+                <div class="search-suggestion-item" onclick="selectSearchSuggestion('${it.catKey}', '${it.name.replace(/'/g, "\\'")}')">
+                    <img class="search-suggestion-thumb" src="${it.img}" alt="${it.name}">
+                    <div class="search-suggestion-meta">
+                        <div class="search-suggestion-name">${it.name}</div>
+                        <div class="search-suggestion-sub">${it.brand || it.country || it.catName}</div>
+                    </div>
+                    <div class="search-suggestion-price">${it.price} Pi</div>
+                </div>
+            `).join("");
+        }
+
+        function selectSearchSuggestion(catKey, itemName) {
+            closeInlineSearch();
+            openCategory(catKey);
+            setTimeout(() => {
+                const cards = document.querySelectorAll("#wsProductsGrid .item-card");
+                cards.forEach(card => {
+                    const titleEl = card.querySelector(".item-title");
+                    if (titleEl && titleEl.textContent.trim() === itemName) {
+                        card.style.borderColor = "var(--gold-bright)";
+                        card.style.boxShadow = "0 0 24px rgba(240, 198, 108, 0.35)";
+                        card.scrollIntoView({ behavior: "smooth", block: "center" });
+                        setTimeout(() => {
+                            card.style.borderColor = "";
+                            card.style.boxShadow = "";
+                        }, 1800);
+                    }
+                });
+            }, 120);
+        }
+
+        document.addEventListener("click", (e) => {
+            const wrapper = document.getElementById("inlineSearchWrapper");
+            if (wrapper && !wrapper.contains(e.target)) {
+                closeInlineSearch();
+            }
+        });
 
         function runGlobalSearch() {
             const q = (document.getElementById("globalSearchInput").value || "").trim().toLowerCase();
@@ -2880,7 +3150,7 @@
             vid.playsInline = true;
             vid.setAttribute("playsinline", "");
             vid.setAttribute("webkit-playsinline", "");
-            vid.style.opacity = "0.86";
+            vid.style.opacity = "1";
             vid.style.visibility = "visible";
 
             if (vid.readyState === 0) {
@@ -2894,6 +3164,11 @@
             const playPromise = vid.play();
             if (playPromise && typeof playPromise.catch === "function") {
                 playPromise.catch(() => {});
+            }
+
+            const wrapper = vid.parentElement;
+            if (wrapper) {
+                void wrapper.offsetHeight;
             }
 
             requestAnimationFrame(() => {
