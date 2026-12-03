@@ -15,10 +15,6 @@
             --text-main: #ffffff;
             --text-muted: #c8bdd6;
             --border-gold: rgba(212, 166, 74, 0.28);
-            --split-ratio: 50%;
-            --right-ratio: 50%;
-            --left-bg-size: 200%;
-            --right-bg-size: 200%;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +39,7 @@
         .title-container {
             position: relative;
             display: inline-block;
-            perspective: 900px;
+            perspective: 1000px;
         }
 
         header h1 { 
@@ -51,12 +47,13 @@
             font-size: 2rem; 
             font-weight: 700; 
             letter-spacing: 0.5px;
+            line-height: 1.2;
             position: relative;
             z-index: 1;
             display: inline-block;
         }
 
-        .perch-point {
+        .perch-letter {
             display: inline-block;
             position: relative;
         }
@@ -68,86 +65,66 @@
         }
 
         /* ============================================================
-           نظام الفراشة ثلاثية الأبعاد ذات الانقسام الدقيق للمحور
+           فراشة ذهبية بانسيابية طبيعية (بدون تقطيع مشوه للصورة)
            ============================================================ */
         #realButterfly {
             position: fixed;
             top: 0;
             left: 0;
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             z-index: 999;
             pointer-events: none;
-            transform-style: preserve-3d;
             will-change: transform;
             opacity: 0;
-            transition: opacity 0.8s ease;
+            transition: opacity 1.2s ease;
+            perspective: 600px;
         }
 
-        .butterfly-body-3d {
+        .butterfly-inner {
             width: 100%;
             height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transform: rotateX(45deg);
-            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center bottom;
+            transition: transform 1.4s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        #realButterfly.perched .butterfly-body-3d {
-            transform: rotateX(55deg) rotateY(-14deg) rotateZ(8deg);
-        }
-
-        .wing {
-            position: absolute;
-            top: 0;
+        .butterfly-img {
+            width: 100%;
             height: 100%;
-            background-image: url("media/—Pngtree—golden butterfly a luxurious sparkle_20328151.png");
-            background-repeat: no-repeat;
-            backface-visibility: visible;
-            filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55));
+            object-fit: contain;
+            display: block;
+            transform-origin: center 65%;
+            filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.55));
+            animation: smoothWingFlap 0.42s ease-in-out infinite alternate;
         }
 
-        .wing-left {
-            left: 0;
-            width: var(--split-ratio);
-            background-size: var(--left-bg-size) 100%;
-            background-position: 0% center;
-            transform-origin: 100% 50%;
-            animation: flapLeftFlying 0.34s ease-in-out infinite alternate;
+        /* رفرفة ناعمة تحاكي فتح وإغلاق الجناحين في المنظور ثلاثي الأبعاد */
+        @keyframes smoothWingFlap {
+            0% {
+                transform: scaleX(1) scaleY(1) rotateY(0deg);
+            }
+            100% {
+                transform: scaleX(0.68) scaleY(1.04) rotateY(22deg);
+            }
         }
 
-        .wing-right {
-            left: var(--split-ratio);
-            width: var(--right-ratio);
-            background-size: var(--right-bg-size) 100%;
-            background-position: 100% center;
-            transform-origin: 0% 50%;
-            animation: flapRightFlying 0.34s ease-in-out infinite alternate;
+        /* وضعية الوقوف على الحرف: ميلان ثلاثي الأبعاد طبيعي + ظل قريب كأنها تلامس الحرف */
+        #realButterfly.perched .butterfly-inner {
+            transform: rotateX(28deg) rotateZ(-6deg);
         }
 
-        @keyframes flapLeftFlying {
-            0%   { transform: rotateY(15deg); }
-            100% { transform: rotateY(68deg); }
-        }
-        @keyframes flapRightFlying {
-            0%   { transform: rotateY(-15deg); }
-            100% { transform: rotateY(-68deg); }
+        #realButterfly.perched .butterfly-img {
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.75));
+            animation: calmRestingPulse 2.8s ease-in-out infinite alternate;
         }
 
-        #realButterfly.perched .wing-left {
-            animation: breatheLeft 2.6s ease-in-out infinite alternate;
-        }
-        #realButterfly.perched .wing-right {
-            animation: breatheRight 2.6s ease-in-out infinite alternate;
-        }
-
-        @keyframes breatheLeft {
-            0%   { transform: rotateY(22deg); }
-            100% { transform: rotateY(48deg); }
-        }
-        @keyframes breatheRight {
-            0%   { transform: rotateY(-22deg); }
-            100% { transform: rotateY(-48deg); }
+        @keyframes calmRestingPulse {
+            0% {
+                transform: scaleX(0.96) scaleY(1) rotateY(4deg);
+            }
+            100% {
+                transform: scaleX(0.82) scaleY(1.02) rotateY(16deg);
+            }
         }
 
         /* ============================================================ */
@@ -356,24 +333,25 @@
         }
         @media (max-width: 480px) {
             header h1 { font-size: 1.65rem; }
-            #realButterfly { width: 30px; height: 30px; }
+            #realButterfly { width: 28px; height: 28px; }
         }
     </style>
 </head>
 <body>
 
     <div id="realButterfly" aria-hidden="true">
-        <div class="butterfly-body-3d">
-            <div class="wing wing-left"></div>
-            <div class="wing wing-right"></div>
+        <div class="butterfly-inner">
+            <img src="media/—Pngtree—golden butterfly a luxurious sparkle_20328151.png" alt="" class="butterfly-img">
         </div>
     </div>
 
     <header>
         <div class="title-container">
-            <h1><span class="perch-point" id="perchStart">L</span>uxury Deals Stor<span class="perch-point" id="perchEnd">e</span></h1>
+            <h1><span class="perch-letter" id="perchStart">L</span>uxury Deals Stor<span class="perch-letter" id="perchEnd">e</span></h1>
         </div>
         <p>Curated luxury deals with Pi</p>
+    </header>
+
     <div class="top-actions">
         <button id="piAuthBtn" class="pi-auth-btn" onclick="signInWithPi()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -452,175 +430,135 @@
 
     <script>
         /* ============================================================
-           كشف محور جسم الفراشة تلقائياً لضمان انقسام متساوٍ للجناحين
+           محرك حركة الفراشة الهادئة والانسيابية (Calm & Natural Flight)
            ============================================================ */
-        (function calibrateButterflyCenterAxis() {
-            const imgSrc = "media/—Pngtree—golden butterfly a luxurious sparkle_20328151.png";
-            const img = new Image();
-            img.crossOrigin = "Anonymous";
-            img.onload = function () {
-                try {
-                    const canvas = document.createElement("canvas");
-                    const ctx = canvas.getContext("2d");
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    ctx.drawImage(img, 0, 0);
-
-                    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-                    let minX = canvas.width, maxX = 0, weightedX = 0, totalAlpha = 0;
-
-                    for (let y = 0; y < canvas.height; y++) {
-                        for (let x = 0; x < canvas.width; x++) {
-                            const alpha = data[(y * canvas.width + x) * 4 + 3];
-                            if (alpha > 30) {
-                                if (x < minX) minX = x;
-                                if (x > maxX) maxX = x;
-                                weightedX += x * alpha;
-                                totalAlpha += alpha;
-                            }
-                        }
-                    }
-
-                    if (totalAlpha > 0 && maxX > minX) {
-                        const centerOfMass = weightedX / totalAlpha;
-                        const boundsCenter = (minX + maxX) / 2;
-                        const bodyAxisX = (centerOfMass * 0.6 + boundsCenter * 0.4);
-                        const ratio = Math.min(70, Math.max(30, (bodyAxisX / canvas.width) * 100));
-                        const rightRatio = 100 - ratio;
-
-                        const root = document.documentElement;
-                        root.style.setProperty("--split-ratio", ratio.toFixed(2) + "%");
-                        root.style.setProperty("--right-ratio", rightRatio.toFixed(2) + "%");
-                        root.style.setProperty("--left-bg-size", (10000 / ratio).toFixed(2) + "%");
-                        root.style.setProperty("--right-bg-size", (10000 / rightRatio).toFixed(2) + "%");
-
-                        const butterfly = document.getElementById("realButterfly");
-                        if (butterfly) {
-                            const aspect = canvas.width / canvas.height;
-                            butterfly.style.height = Math.round(36 / aspect) + "px";
-                        }
-                    }
-                } catch (e) {
-                    console.warn("Axis auto-calibration skipped:", e);
-                }
-            };
-            img.src = imgSrc;
-        })();
-
-        /* ============================================================
-           محرك حركة الفراشة الذكي والانسيابي (Natural Flight & Perch)
-           ============================================================ */
-        (function initRealisticButterfly() {
+        (function initCalmButterfly() {
             const butterfly = document.getElementById("realButterfly");
             const perchStart = document.getElementById("perchStart");
             const perchEnd = document.getElementById("perchEnd");
             if (!butterfly || !perchStart || !perchEnd) return;
 
-            let state = "FLYING";
-            let stateTimer = 0;
-            let targetIndex = 1;
+            let state = "GLIDING"; // GLIDING | LANDING | PERCHED
+            let stateStartTime = performance.now();
+            let targetIndex = 1; // 0 = حرف L , 1 = حرف e
 
-            let pos = { x: window.innerWidth * 0.3, y: 18 };
-            let vel = { x: 0.8, y: 0.2 };
-            let currentAngle = 15;
-            let time = 0;
+            let pos = { x: 0, y: 0 };
+            let vel = { x: 0, y: 0 };
+            let currentAngle = 0;
+            let phase = 0;
+            let initialized = false;
 
-            function getPerchCoords(index) {
+            // حساب النقطة الفعلية التي تلمس أعلى الحرف بدقة
+            function getExactLetterTouchPoint(index) {
                 const el = index === 0 ? perchStart : perchEnd;
                 const rect = el.getBoundingClientRect();
-                const bWidth = butterfly.offsetWidth || 36;
-                const bHeight = butterfly.offsetHeight || 36;
+                const bW = butterfly.offsetWidth || 34;
+                const bH = butterfly.offsetHeight || 34;
+
+                // حرف L كبير يبدأ عند حوالي 22% من ارتفاع السطر، وحرف e صغير يبدأ عند حوالي 38%
+                const glyphTopOffset = index === 0 ? rect.height * 0.22 : rect.height * 0.38;
+                const visualGlyphTop = rect.top + glyphTopOffset;
+
                 return {
-                    x: rect.left + (rect.width * 0.5) - (bWidth * 0.5),
-                    y: rect.top - (bHeight * 0.52)
+                    x: rect.left + (rect.width * 0.5) - (bW * 0.48),
+                    // طرح 82% من ارتفاع الفراشة يجعل أسفلها يلامس أعلى الحرف تماماً
+                    y: visualGlyphTop - (bH * 0.82)
                 };
             }
 
-            setTimeout(() => {
-                const startCoords = getPerchCoords(0);
-                pos.x = startCoords.x - 60;
-                pos.y = startCoords.y - 12;
-                butterfly.style.opacity = "1";
-            }, 400);
+            function animate(now) {
+                if (!initialized) {
+                    const startPt = getExactLetterTouchPoint(0);
+                    pos.x = startPt.x - 45;
+                    pos.y = startPt.y - 18;
+                    butterfly.style.opacity = "1";
+                    initialized = true;
+                }
 
-            function update() {
-                time += 0.025;
-                stateTimer += 16.6;
+                const elapsed = now - stateStartTime;
+                phase += 0.014; // إيقاع بطيء وهادئ جداً
 
-                const target = getPerchCoords(targetIndex);
+                const pL = getExactLetterTouchPoint(0);
+                const pE = getExactLetterTouchPoint(1);
+                const target = targetIndex === 0 ? pL : pE;
 
-                if (state === "FLYING") {
+                if (state === "GLIDING") {
                     butterfly.classList.remove("perched");
 
-                    const pStart = getPerchCoords(0);
-                    const pEnd = getPerchCoords(1);
-                    const centerX = (pStart.x + pEnd.x) / 2;
-                    const spanX = Math.max(120, (pEnd.x - pStart.x) * 0.65);
+                    // مسار انسيابي واسع وبطيء فوق الاسم
+                    const midX = (pL.x + pE.x) * 0.5;
+                    const halfSpan = Math.max(95, (pE.x - pL.x) * 0.58);
 
-                    const desiredX = centerX + Math.sin(time * 0.85) * spanX;
-                    const desiredY = pStart.y - 16 + Math.cos(time * 1.7) * 14;
+                    const goalX = midX + Math.sin(phase) * halfSpan;
+                    const goalY = (pL.y - 22) + Math.sin(phase * 1.8) * 10;
 
-                    vel.x += (desiredX - pos.x) * 0.0025;
-                    vel.y += (desiredY - pos.y) * 0.0035;
-                    vel.x *= 0.94;
-                    vel.y *= 0.94;
+                    // تسارع وتباطؤ ناعم جداً بدون أي حركات مفاجئة
+                    vel.x += (goalX - pos.x) * 0.0012;
+                    vel.y += (goalY - pos.y) * 0.0018;
+                    vel.x *= 0.955;
+                    vel.y *= 0.955;
 
                     pos.x += vel.x;
                     pos.y += vel.y;
 
-                    const targetAngle = Math.atan2(vel.y, vel.x) * (180 / Math.PI) * 0.35;
-                    currentAngle += (targetAngle - currentAngle) * 0.06;
+                    const desiredAngle = Math.max(-18, Math.min(18, vel.x * 8));
+                    currentAngle += (desiredAngle - currentAngle) * 0.04;
 
-                    if (stateTimer > 5500) {
-                        state = "APPROACHING";
-                        stateTimer = 0;
+                    // بعد 7.5 ثوانٍ من التحليق الهادئ، تبدأ بالنزول للوقوف على الحرف
+                    if (elapsed > 7500) {
+                        state = "LANDING";
+                        stateStartTime = now;
                     }
 
-                } else if (state === "APPROACHING") {
+                } else if (state === "LANDING") {
                     const dx = target.x - pos.x;
                     const dy = target.y - pos.y;
                     const dist = Math.hypot(dx, dy);
 
-                    vel.x += dx * 0.004;
-                    vel.y += dy * 0.004;
-                    vel.x *= 0.86;
-                    vel.y *= 0.86;
+                    // هبوط تدريجي ناعم نحو الحرف
+                    vel.x += dx * 0.0022;
+                    vel.y += dy * 0.0022;
+                    vel.x *= 0.89;
+                    vel.y *= 0.89;
 
                     pos.x += vel.x;
                     pos.y += vel.y;
 
-                    const landingAngle = targetIndex === 1 ? -16 : 16;
-                    currentAngle += (landingAngle - currentAngle) * 0.08;
+                    const restAngle = targetIndex === 1 ? -8 : 8;
+                    currentAngle += (restAngle - currentAngle) * 0.05;
 
-                    if (dist < 1.8) {
+                    if (dist < 1.2) {
                         pos.x = target.x;
                         pos.y = target.y;
                         vel.x = 0;
                         vel.y = 0;
                         state = "PERCHED";
-                        stateTimer = 0;
+                        stateStartTime = now;
                         butterfly.classList.add("perched");
                     }
 
                 } else if (state === "PERCHED") {
+                    // ثبات تام ملامس للحرف
                     pos.x = target.x;
                     pos.y = target.y;
 
-                    if (stateTimer > 4500) {
-                        state = "FLYING";
-                        stateTimer = 0;
+                    // تبقى مستريحة على الحرف لمدة 5.5 ثوانٍ ثم تقلع بهدوء
+                    if (elapsed > 5500) {
+                        state = "GLIDING";
+                        stateStartTime = now;
                         butterfly.classList.remove("perched");
-                        vel.y = -1.2;
-                        vel.x = targetIndex === 1 ? -1.1 : 1.1;
+                        // إقلاع لطيف للأعلى
+                        vel.y = -0.65;
+                        vel.x = targetIndex === 1 ? -0.55 : 0.55;
                         targetIndex = targetIndex === 1 ? 0 : 1;
                     }
                 }
 
                 butterfly.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${pos.y.toFixed(2)}px, 0) rotate(${currentAngle.toFixed(2)}deg)`;
-                requestAnimationFrame(update);
+                requestAnimationFrame(animate);
             }
 
-            requestAnimationFrame(update);
+            requestAnimationFrame(animate);
         })();
 
         /* ============================================================
@@ -654,6 +592,7 @@
             return false;
         }
 
+        /* ---------- small UI helpers ---------- */
         function setAuthLabel(text) {
             const el = document.getElementById("piAuthLabel");
             if (el) el.textContent = text;
@@ -690,6 +629,7 @@
             if (event.target && event.target.id === id) closeModal(id);
         }
 
+        /* ---------- Pi identity ---------- */
         async function fetchMe(token) {
             const res = await fetch("https://api.minepi.com/v2/me", {
                 headers: { Authorization: "Bearer " + token }
@@ -698,6 +638,7 @@
             return res.json();
         }
 
+        /* ---------- Sign in: ordinary browser (OAuth implicit flow) ---------- */
         function startExternalSignIn() {
             const state = crypto.randomUUID();
             sessionStorage.setItem("pi_oauth_state", state);
@@ -745,6 +686,7 @@
             return true;
         }
 
+        /* ---------- Sign in: inside Pi Browser (Pi SDK) ---------- */
         async function signInWithPi() {
             if (isAuthenticating) return authenticatedUser;
 
@@ -800,6 +742,7 @@
             }
         });
 
+        /* ---------- Cart ---------- */
         function addToCart(name, price, btnElement) {
             const existing = cart.find((item) => item.name === name);
             if (existing) {
@@ -854,6 +797,7 @@
             openModal("cartModal");
         }
 
+        /* ---------- Payments (Pi Browser only) ---------- */
         function onIncompletePaymentFound(payment) {
             console.log("Incomplete payment found:", payment);
             if (payment && payment.identifier) {
