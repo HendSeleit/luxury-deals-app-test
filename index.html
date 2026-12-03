@@ -117,60 +117,24 @@
         }
 
         /* ============================================================
-           Hero Video Banner + Transparent Top Header Overlay
+           الشريط العلوي الثابت أثناء التمرير + بانر الفيديو أسفله بعرض الشاشة
            ============================================================ */
-        .hero-banner-wrapper {
-            position: relative;
-            width: 100%;
-            min-height: 290px;
-            overflow: hidden;
-            border-bottom: 1px solid var(--border-gold);
-            background: radial-gradient(circle at 50% 40%, #2a1149 0%, #10051d 85%);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .hero-banner-video {
-            position: relative;
-            display: block;
-            width: 100%;
-            height: auto;
-            max-height: 440px;
-            object-fit: contain;
-            object-position: center;
-            opacity: 0.9;
-            filter: contrast(1.08) brightness(0.96);
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .hero-banner-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(16, 5, 29, 0.56) 0%,
-                rgba(16, 5, 29, 0.14) 50%,
-                rgba(16, 5, 29, 0.84) 100%
-            );
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        /* الشريط العلوي الشفاف أعلى بداية الفيديو — ثابت الاتجاه والحروف */
         .top-transparent-header {
-            position: relative;
-            z-index: 30;
+            position: sticky;
+            top: 0;
+            z-index: 40;
             width: 100%;
             direction: ltr !important;
             unicode-bidi: isolate;
-            padding: 16px 20px 10px;
+            padding: 14px 20px 12px;
             display: grid;
             grid-template-columns: auto 1fr auto;
             align-items: center;
             gap: 10px;
-            background: linear-gradient(180deg, rgba(10, 3, 19, 0.72) 0%, rgba(16, 5, 29, 0) 100%);
+            background: linear-gradient(180deg, rgba(16, 5, 29, 0.92) 0%, rgba(16, 5, 29, 0.72) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(212, 166, 74, 0.2);
         }
 
         .header-left-controls {
@@ -263,9 +227,9 @@
             color: var(--gold-bright);
             background: rgba(212, 166, 74, 0.16);
             border: 1px solid rgba(212, 166, 74, 0.38);
-            padding: 3px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
-            max-width: 105px;
+            max-width: 115px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -304,12 +268,50 @@
             position: relative;
         }
 
-        .hero-editorial-caption {
+        /* بانر الفيديو تحت الشريط العلوي بعرض الشاشة وكامل مقاسه */
+        .hero-banner-wrapper {
             position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-gold);
+            background: radial-gradient(circle at 50% 40%, #2a1149 0%, #10051d 85%);
+        }
+
+        .hero-banner-video {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.92;
+            filter: contrast(1.08) brightness(0.96);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(16, 5, 29, 0.25) 0%,
+                rgba(16, 5, 29, 0.12) 45%,
+                rgba(16, 5, 29, 0.86) 100%
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero-editorial-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
             z-index: 20;
             width: 100%;
             max-width: 1180px;
-            margin: auto auto 0;
+            margin: 0 auto;
             padding: 16px 24px 18px;
         }
 
@@ -782,7 +784,7 @@
             border-radius: 14px;
             padding: 18px;
             position: sticky;
-            top: 18px;
+            top: 76px;
         }
 
         .sidebar-section-label {
@@ -1292,21 +1294,15 @@
            تنسيق خاص بالموبايل فقط:
            - اسم التطبيق في المنتصف فوق بمسافة علوية مريحة لظهور الفراشة بالكامل
            - سطر الأزرار تحته: القائمة والبحث على اليسار، واللغة والاتصال والخروج والدخول على اليمين
-           - شارة اسم المستخدم تظهر في سطر مستقل أسفل صف الأزرار عند تسجيل الدخول
+           - شارة اسم المستخدم تظهر بحجم الاسم فقط على يمين الشاشة في سطر مستقل أسفل صف الأزرار
            ============================================================ */
         @media (max-width: 760px) {
-            .hero-banner-wrapper {
-                min-height: 250px;
-            }
-            .hero-banner-video {
-                max-height: 290px;
-            }
             .top-transparent-header {
                 display: flex;
                 flex-wrap: wrap;
                 align-items: center;
                 justify-content: space-between;
-                padding: 36px 12px 8px;
+                padding: 36px 12px 10px;
                 row-gap: 8px;
                 column-gap: 6px;
             }
@@ -1330,12 +1326,12 @@
             }
             #piUserBadge {
                 order: 4;
-                flex: 0 0 100%;
-                width: fit-content;
-                max-width: 92vw;
-                margin: 2px auto 0;
-                font-size: 0.74rem;
-                padding: 3px 12px;
+                margin-top: 2px;
+                margin-inline-start: auto;
+                width: auto;
+                max-width: fit-content;
+                font-size: 0.72rem;
+                padding: 2px 10px;
             }
             .nav-icon-btn {
                 padding: 5px 6px;
@@ -1384,7 +1380,77 @@
         </div>
     </div>
 
-    <!-- بانر الفيديو العلوي وفوقه الشريط العلوي الشفاف -->
+    <!-- الشريط العلوي الثابت أثناء التمرير -->
+    <header class="top-transparent-header" dir="ltr">
+        <!-- يسار الشريط: الثلاث شرطات + زر البحث -->
+        <div class="header-left-controls">
+            <button class="nav-icon-btn" onclick="openSideDrawer()" aria-label="Menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <button class="nav-icon-btn" onclick="openSearchModal()" aria-label="Search">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+                </svg>
+                <span data-i18n="search">SEARCH</span>
+            </button>
+        </div>
+
+        <!-- منتصف الشريط: اسم التطبيق مع نقاط هبوط الفراشة المعتمدة -->
+        <div class="title-container" dir="ltr" onclick="goHome()">
+            <h1 class="brand-main-title" dir="ltr"><span class="perch-point" id="perchL">L</span>uxury <span class="perch-point" id="perchD">D</span>eals Stor<span class="perch-point" id="perchE">e</span></h1>
+        </div>
+
+        <!-- يمين الشريط: تسجيل الدخول + تسجيل الخروج + السلة + الهاتف + اللغة -->
+        <div class="header-right-controls">
+            <!-- زر تسجيل الدخول بـ Pi -->
+            <button id="piAuthBtn" class="nav-icon-btn" onclick="signInWithPi()" title="Sign in with Pi">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </button>
+
+            <!-- زر تسجيل الخروج -->
+            <button id="piLogoutBtn" class="nav-icon-btn" onclick="signOutFromPi()" title="Sign out">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+
+            <!-- زر السلة -->
+            <button class="nav-icon-btn" onclick="openCart()" title="Cart">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span id="cartCount" class="cart-badge-pill">0</span>
+            </button>
+
+            <!-- زر الهاتف للتواصل -->
+            <button class="nav-icon-btn" onclick="openInfoModal('contact')" title="Contact Us">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+            </button>
+
+            <!-- زر تغيير لغة الموقع: يعرض AR عندما تكون الصفحة بالإنجليزية و EN عندما تكون بالعربية -->
+            <button id="langToggleBtn" class="lang-circle-btn" onclick="toggleLanguage()" title="Switch to Arabic">AR</button>
+        </div>
+
+        <!-- شارة اسم المستخدم (بحجم الاسم فقط على يمين الشاشة في الموبايل عند تسجيل الدخول) -->
+        <span id="piUserBadge" class="pi-user-chip" style="display:none;"></span>
+    </header>
+
+    <!-- بانر الفيديو تحت الشريط العلوي بعرض الشاشة -->
     <section class="hero-banner-wrapper">
         <video
             id="heroBannerVideo"
@@ -1399,76 +1465,6 @@
             <source src="media/BREEZE26_SITE_HOMEPAGE_VAGUE_II_Video_Desktop.mp4" type="video/mp4">
         </video>
         <div class="hero-banner-overlay"></div>
-
-        <!-- الشريط العلوي الشفاف -->
-        <header class="top-transparent-header" dir="ltr">
-            <!-- يسار الشريط: الثلاث شرطات + زر البحث -->
-            <div class="header-left-controls">
-                <button class="nav-icon-btn" onclick="openSideDrawer()" aria-label="Menu">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
-                </button>
-
-                <button class="nav-icon-btn" onclick="openSearchModal()" aria-label="Search">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
-                    </svg>
-                    <span data-i18n="search">SEARCH</span>
-                </button>
-            </div>
-
-            <!-- منتصف الشريط: اسم التطبيق مع نقاط هبوط الفراشة المعتمدة -->
-            <div class="title-container" dir="ltr" onclick="goHome()">
-                <h1 class="brand-main-title" dir="ltr"><span class="perch-point" id="perchL">L</span>uxury <span class="perch-point" id="perchD">D</span>eals Stor<span class="perch-point" id="perchE">e</span></h1>
-            </div>
-
-            <!-- يمين الشريط: تسجيل الدخول + تسجيل الخروج + السلة + الهاتف + اللغة -->
-            <div class="header-right-controls">
-                <!-- زر تسجيل الدخول بـ Pi -->
-                <button id="piAuthBtn" class="nav-icon-btn" onclick="signInWithPi()" title="Sign in with Pi">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-                </button>
-
-                <!-- زر تسجيل الخروج -->
-                <button id="piLogoutBtn" class="nav-icon-btn" onclick="signOutFromPi()" title="Sign out">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                        <polyline points="16 17 21 12 16 7"></polyline>
-                        <line x1="21" y1="12" x2="9" y2="12"></line>
-                    </svg>
-                </button>
-
-                <!-- زر السلة -->
-                <button class="nav-icon-btn" onclick="openCart()" title="Cart">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="9" cy="21" r="1"></circle>
-                        <circle cx="20" cy="21" r="1"></circle>
-                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                    </svg>
-                    <span id="cartCount" class="cart-badge-pill">0</span>
-                </button>
-
-                <!-- زر الهاتف للتواصل -->
-                <button class="nav-icon-btn" onclick="openInfoModal('contact')" title="Contact Us">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                    </svg>
-                </button>
-
-                <!-- زر تغيير لغة الموقع: يعرض AR عندما تكون الصفحة بالإنجليزية و EN عندما تكون بالعربية -->
-                <button id="langToggleBtn" class="lang-circle-btn" onclick="toggleLanguage()" title="Switch to Arabic">AR</button>
-            </div>
-
-            <!-- شارة اسم المستخدم (تظهر في سطر مستقل أسفل صف الأزرار في الموبايل عند تسجيل الدخول) -->
-            <span id="piUserBadge" class="pi-user-chip" style="display:none;"></span>
-        </header>
 
         <!-- نص تحريري أنيق أسفل الفيديو -->
         <div class="hero-editorial-caption">
