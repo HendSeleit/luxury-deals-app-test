@@ -670,6 +670,31 @@
             color: var(--gold-bright);
         }
 
+        /* أزرار خريطة الموقع النشطة */
+        .sitemap-links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .sitemap-action-btn {
+            background: rgba(212, 166, 74, 0.12);
+            border: 1px solid var(--border-gold-strong);
+            color: var(--gold-bright);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sitemap-action-btn:hover {
+            background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+            color: #120620;
+        }
+
         /* ============================================================
            Category Dedicated View
            ============================================================ */
@@ -2532,6 +2557,25 @@
             const bodyEl = document.getElementById("infoModalBody");
             const isAr = currentLang === "ar";
 
+            const sitemapLinks = [
+                { label: isAr ? "الرئيسية" : "Home", action: "closeModal('infoModal'); goHome();" },
+                { label: isAr ? "المجوهرات" : "Jewelry", action: "closeModal('infoModal'); openCategory('jewelry');" },
+                { label: isAr ? "الساعات" : "Watches", action: "closeModal('infoModal'); openCategory('watches');" },
+                { label: isAr ? "الشنط" : "Bags", action: "closeModal('infoModal'); openCategory('bags');" },
+                { label: isAr ? "السيارات" : "Cars", action: "closeModal('infoModal'); openCategory('cars');" },
+                { label: isAr ? "العقارات" : "Real Estate", action: "closeModal('infoModal'); openCategory('realestate');" },
+                { label: isAr ? "الأنتيك والقطع النادرة" : "Antiques", action: "closeModal('infoModal'); openCategory('antiques');" },
+                { label: isAr ? "عضوية VIP" : "VIP Membership", action: "closeModal('infoModal'); openInfoModal('vip');" },
+                { label: isAr ? "تواصل معنا" : "Contact Us", action: "closeModal('infoModal'); openInfoModal('contact');" }
+            ];
+
+            const sitemapHtml = `
+                <p>${isAr ? "اختاري أي قسم للانتقال إليه مباشرة:" : "Select any section below to navigate directly:"}</p>
+                <div class="sitemap-links-grid">
+                    ${sitemapLinks.map(item => `<button type="button" class="sitemap-action-btn" onclick="${item.action}">${item.label}</button>`).join("")}
+                </div>
+            `;
+
             const modals = {
                 about: {
                     title: isAr ? "من نحن — Luxury Deals Store" : "About Us — Luxury Deals Store",
@@ -2565,9 +2609,7 @@
                 },
                 sitemap: {
                     title: isAr ? "خريطة الموقع" : "Site Map",
-                    body: isAr
-                        ? "الرئيسية &bull; المجوهرات &bull; الساعات &bull; الشنط &bull; السيارات &bull; العقارات &bull; الأنتيك والقطع النادرة &bull; عضوية VIP &bull; تواصل معنا."
-                        : "Home &bull; Jewelry &bull; Watches &bull; Bags &bull; Cars &bull; Real Estate &bull; Antiques &bull; VIP Membership &bull; Contact Us."
+                    body: sitemapHtml
                 }
             };
 
