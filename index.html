@@ -1710,12 +1710,11 @@
         <span id="piUserBadge" class="pi-user-chip" style="display:none;"></span>
     </header>
 
-    <!-- بانر الفيديو بعرض الشاشة -->
+    <!-- بانر الفيديو بعرض الشاشة بدون صورة ثابتة تغطيه عند التحميل -->
     <section class="hero-banner-wrapper">
         <video
             id="heroBannerVideo"
             class="hero-banner-video"
-            poster="media/image_2f28c66c.jpeg"
             autoplay
             loop
             muted
@@ -3176,13 +3175,19 @@
         }
 
         /* ============================================================
-           إجبار ظهور وتشغيل وإعادة رسم فيديو البنر فوراً عند التحميل والريفريش
+           تحميل وتشغيل وإعادة رسم فيديو البنر فوراً بدون أي صورة ثابتة وبدون انتظار حركة الشاشة
            ============================================================ */
         function forceHeroVideoPaint(vid) {
             if (!vid) return;
+            vid.removeAttribute("poster");
             vid.muted = true;
             vid.defaultMuted = true;
+            vid.autoplay = true;
+            vid.loop = true;
             vid.playsInline = true;
+            vid.setAttribute("autoplay", "");
+            vid.setAttribute("loop", "");
+            vid.setAttribute("muted", "");
             vid.setAttribute("playsinline", "");
             vid.setAttribute("webkit-playsinline", "");
             vid.style.opacity = "1";
@@ -3190,10 +3195,6 @@
 
             if (vid.readyState === 0) {
                 try { vid.load(); } catch (e) {}
-            }
-
-            if (vid.readyState >= 2 && vid.currentTime === 0) {
-                try { vid.currentTime = 0.01; } catch (e) {}
             }
 
             const playPromise = vid.play();
@@ -3234,8 +3235,8 @@
 
             window.addEventListener("load", () => {
                 forceHeroVideoPaint(vid);
-                setTimeout(() => forceHeroVideoPaint(vid), 180);
-                setTimeout(() => forceHeroVideoPaint(vid), 600);
+                setTimeout(() => forceHeroVideoPaint(vid), 120);
+                setTimeout(() => forceHeroVideoPaint(vid), 450);
             }, { once: true });
 
             window.addEventListener("pageshow", () => {
