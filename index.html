@@ -269,10 +269,15 @@
         .hero-banner-wrapper {
             position: relative;
             z-index: 1;
+            isolation: isolate;
             width: 100%;
             overflow: hidden;
             border-bottom: 1px solid var(--border-gold);
             background: radial-gradient(circle at 50% 40%, #2a1149 0%, #10051d 85%);
+        }
+
+        body.drawer-open .hero-banner-video {
+            visibility: hidden;
         }
 
         .hero-banner-video {
@@ -1133,8 +1138,7 @@
         .drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(6, 2, 14, 0.78);
-            backdrop-filter: blur(4px);
+            background: rgba(6, 2, 14, 0.82);
             display: none;
             z-index: 1050;
         }
@@ -2577,10 +2581,13 @@
            القائمة الجانبية، البحث، النشرة البريدية، النوافذ، وتبديل اللغة
            ============================================================ */
         function openSideDrawer() {
+            document.body.classList.add("drawer-open");
             document.getElementById("sideDrawerBackdrop").classList.add("open");
         }
         function closeSideDrawer() {
+            document.body.classList.remove("drawer-open");
             document.getElementById("sideDrawerBackdrop").classList.remove("open");
+            ensureHeroVideoPlaying();
         }
 
         function openSearchModal() {
