@@ -1792,25 +1792,27 @@
 
     <!-- بانر الفيديو بعرض الشاشة -->
     <section class="hero-banner-wrapper" id="heroBannerWrapper">
-        <video
-            id="heroBannerVideo"
-            class="hero-banner-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            webkit-playsinline
-            preload="auto"
-        >
-            <source id="heroBannerSource" src="media/android.mp4" type="video/mp4">
-        </video>
-        <div class="hero-banner-overlay"></div>
+    <video
+        id="heroBannerVideo"
+        class="hero-banner-video"
+        src="media/android.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablePictureInPicture
+    >
+        <source id="heroBannerSource" src="media/android.mp4" type="video/mp4">
+    </video>
+    <div class="hero-banner-overlay"></div>
 
-        <div class="hero-editorial-caption">
-            <h2 data-i18n="heroTitle">Luxurious Exclusivity</h2>
-            <p id="subTagline" data-i18n="heroSubtitle">Curated elite collections verified by the global Pi Network</p>
-        </div>
-    </section>
+    <div class="hero-editorial-caption">
+        <h2 data-i18n="heroTitle">Luxurious Exclusivity</h2>
+        <p id="subTagline" data-i18n="heroSubtitle">Curated elite collections verified by the global Pi Network</p>
+    </div>
+</section>
 
     <!-- الواجهة الرئيسية: الأقسام الستة + قسم الثقة -->
     <main id="homeView" class="main-container">
