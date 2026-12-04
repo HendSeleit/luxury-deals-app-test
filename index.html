@@ -1771,7 +1771,9 @@
                 v.setAttribute("disableRemotePlayback", "");
 
                 var srcEl = document.createElement("source");
-                srcEl.src = "media/BREEZE26_SITE_HOMEPAGE_VAGUE_II_Video_Desktop.mp4";
+                srcEl.src = isAndroid
+                    ? "media/android.mp4"
+                    : "media/BREEZE26_SITE_HOMEPAGE_VAGUE_II_Video_Desktop.mp4";
                 srcEl.type = "video/mp4";
                 v.appendChild(srcEl);
 
