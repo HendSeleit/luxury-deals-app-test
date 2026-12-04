@@ -83,6 +83,11 @@
             filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55));
         }
 
+        /* تخفيف ظل الفراشة على الأندرويد فقط لتسريع معالج الرسوميات دون إلغائه */
+        body.is-android .wing {
+            filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+        }
+
         .wing-left {
             left: 0;
             background-position: left center;
@@ -1620,6 +1625,14 @@
     </style>
 </head>
 <body>
+    <script>
+        // تمييز أجهزة الأندرويد فقط لتطبيق تحسينات الأداء دون المساس بالآيفون أو اللابتوب
+        (function () {
+            if (/Android/i.test(navigator.userAgent || "")) {
+                document.body.classList.add("is-android");
+            }
+        })();
+    </script>
     <!-- الفراشة ثلاثية الأبعاد المعتمدة (حركة ورفرفة وأجنحة بدون أي تغيير) -->
     <div id="realButterfly" aria-hidden="true">
         <div class="butterfly-body-3d">
@@ -1729,8 +1742,9 @@
                 var mount = document.getElementById("heroVideoMount");
                 if (!mount) return;
 
+                var isAndroid = document.body.classList.contains("is-android");
+
                 // إنشاء عنصر الفيديو برمجياً وتعيين خصائص الصمت والتشغيل المدمج قبل إضافته للصفحة
-                // حتى يسمح محرك WebKit في iOS و Pi Browser بالتشغيل التلقائي الفوري بدون لمس
                 var v = document.createElement("video");
                 v.id = "heroBannerVideo";
                 v.className = "hero-banner-video";
@@ -1740,7 +1754,7 @@
                 v.autoplay = true;
                 v.loop = true;
                 v.playsInline = true;
-                v.preload = "auto";
+                v.preload = isAndroid ? "metadata" : "auto";
                 v.setAttribute("muted", "");
                 v.setAttribute("autoplay", "");
                 v.setAttribute("loop", "");
@@ -1766,8 +1780,18 @@
                     }
                 }
 
-                v.load();
-                kickPlay();
+                if (isAndroid) {
+                    // على الأندرويد فقط: نسمح برسم الواجهة وصور الأقسام أولاً ثم نبدأ تحميل الفيديو بسلاسة
+                    setTimeout(function () {
+                        v.preload = "auto";
+                        v.load();
+                        kickPlay();
+                    }, 450);
+                } else {
+                    v.load();
+                    kickPlay();
+                }
+
                 v.addEventListener("loadedmetadata", kickPlay, { once: true });
                 v.addEventListener("loadeddata", kickPlay, { once: true });
                 v.addEventListener("canplay", kickPlay, { once: true });
@@ -2028,7 +2052,8 @@
             const img = new Image();
             img.src = imgSrc;
             img.onload = function () {
-                const size = 256;
+                const isAndroid = document.body.classList.contains("is-android");
+                const size = isAndroid ? 128 : 256;
                 const canvas = document.createElement("canvas");
                 canvas.width = size;
                 canvas.height = size;
@@ -3255,7 +3280,7 @@
             vid.style.opacity = "1";
             vid.style.visibility = "visible";
 
-            if (vid.readyState === 0) {
+            if (vid.readyState === 0 && !document.body.classList.contains("is-android")) {
                 try { vid.load(); } catch (e) {}
             }
 
@@ -3322,6 +3347,11 @@
         })();
 
         window.addEventListener("DOMContentLoaded", async () => {
+            if (document.body.classList.contains("is-android")) {
+                document.querySelectorAll(".category-card-bg-img").forEach(img => {
+                    img.decoding = "async";
+                });
+            }
             ensureHeroVideoPlaying();
             safeInitPi();
             renderCart();
