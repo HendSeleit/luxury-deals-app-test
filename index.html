@@ -1722,29 +1722,55 @@
     </header>
 
     <!-- بانر الفيديو بعرض الشاشة بدون صورة ثابتة تغطيه عند التحميل -->
-    <section class="hero-banner-wrapper">
-        <video
-            id="heroBannerVideo"
-            class="hero-banner-video"
-            src="media/BREEZE26_SITE_HOMEPAGE_VAGUE_II_Video_Desktop.mp4"
-            autoplay
-            loop
-            muted
-            playsinline
-            webkit-playsinline
-            x5-playsinline
-            preload="auto"
-        ></video>
+    <section class="hero-banner-wrapper" id="heroBannerWrapper">
+        <div id="heroVideoMount" style="position:relative; width:100%; height:100%; z-index:1;"></div>
         <script>
             (function () {
-                var v = document.getElementById("heroBannerVideo");
-                if (v) {
+                var mount = document.getElementById("heroVideoMount");
+                if (!mount) return;
+
+                // إنشاء عنصر الفيديو برمجياً وتعيين خصائص الصمت والتشغيل المدمج قبل إضافته للصفحة
+                // حتى يسمح محرك WebKit في iOS و Pi Browser بالتشغيل التلقائي الفوري بدون لمس
+                var v = document.createElement("video");
+                v.id = "heroBannerVideo";
+                v.className = "hero-banner-video";
+                v.muted = true;
+                v.defaultMuted = true;
+                v.volume = 0;
+                v.autoplay = true;
+                v.loop = true;
+                v.playsInline = true;
+                v.preload = "auto";
+                v.setAttribute("muted", "");
+                v.setAttribute("autoplay", "");
+                v.setAttribute("loop", "");
+                v.setAttribute("playsinline", "");
+                v.setAttribute("webkit-playsinline", "");
+                v.setAttribute("x5-playsinline", "");
+                v.setAttribute("disableRemotePlayback", "");
+
+                var srcEl = document.createElement("source");
+                srcEl.src = "media/BREEZE26_SITE_HOMEPAGE_VAGUE_II_Video_Desktop.mp4";
+                srcEl.type = "video/mp4";
+                v.appendChild(srcEl);
+
+                mount.appendChild(v);
+
+                function kickPlay() {
                     v.muted = true;
                     v.defaultMuted = true;
-                    v.playsInline = true;
+                    v.volume = 0;
                     var p = v.play();
-                    if (p && typeof p.catch === "function") p.catch(function () {});
+                    if (p && typeof p.catch === "function") {
+                        p.catch(function () {});
+                    }
                 }
+
+                v.load();
+                kickPlay();
+                v.addEventListener("loadedmetadata", kickPlay, { once: true });
+                v.addEventListener("loadeddata", kickPlay, { once: true });
+                v.addEventListener("canplay", kickPlay, { once: true });
             })();
         </script>
         <div class="hero-banner-overlay"></div>
