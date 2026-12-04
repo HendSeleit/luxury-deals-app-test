@@ -1792,27 +1792,25 @@
 
     <!-- بانر الفيديو بعرض الشاشة -->
     <section class="hero-banner-wrapper" id="heroBannerWrapper">
-    <video
-        id="heroBannerVideo"
-        class="hero-banner-video"
-        src="media/android.mp4"
-        autoplay
-        muted
-        loop
-        playsinline
-        webkit-playsinline
-        preload="auto"
-        disablePictureInPicture
-    >
-        <source id="heroBannerSource" src="media/android.mp4" type="video/mp4">
-    </video>
-    <div class="hero-banner-overlay"></div>
+        <video
+            id="heroBannerVideo"
+            class="hero-banner-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+        >
+            <source id="heroBannerSource" src="media/BREEZE26_SITE_HOMEPAGE_VAGUE_II_Video_Desktop.mp4" type="video/mp4">
+        </video>
+        <div class="hero-banner-overlay"></div>
 
-    <div class="hero-editorial-caption">
-        <h2 data-i18n="heroTitle">Luxurious Exclusivity</h2>
-        <p id="subTagline" data-i18n="heroSubtitle">Curated elite collections verified by the global Pi Network</p>
-    </div>
-</section>
+        <div class="hero-editorial-caption">
+            <h2 data-i18n="heroTitle">Luxurious Exclusivity</h2>
+            <p id="subTagline" data-i18n="heroSubtitle">Curated elite collections verified by the global Pi Network</p>
+        </div>
+    </section>
 
     <!-- الواجهة الرئيسية: الأقسام الستة + قسم الثقة -->
     <main id="homeView" class="main-container">
@@ -3458,40 +3456,5 @@
             }
         }
     </script>
-    <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const video = document.getElementById("heroBannerVideo");
-    if (!video) return;
-
-    // إجبار iOS و Pi Browser على اعتبار الفيديو صامت وداخل الصفحة
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-
-    const startVideo = () => {
-        video.muted = true;
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-            playPromise.catch(() => {
-                // إعادة المحاولة تلقائياً بعد 400 مللي ثانية
-                setTimeout(() => {
-                    video.muted = true;
-                    video.play().catch(() => {});
-                }, 400);
-            });
-        }
-    };
-
-    // تشغيل فوري وعند جاهزية البيانات
-    startVideo();
-    video.addEventListener("loadedmetadata", startVideo);
-    video.addEventListener("canplay", startVideo);
-    window.addEventListener("pageshow", startVideo);
-});
-</script>
-
 </body>
 </html>
