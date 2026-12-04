@@ -88,6 +88,12 @@
             filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
         }
 
+        /* تسريع فك ضغط وعرض فيديو البنر على الأندرويد فقط بإزالة فلتر المعالجة الحية */
+        body.is-android .hero-banner-video {
+            filter: none;
+            transform: translate3d(0, 0, 0);
+        }
+
         .wing-left {
             left: 0;
             background-position: left center;
@@ -1754,13 +1760,14 @@
                 v.autoplay = true;
                 v.loop = true;
                 v.playsInline = true;
-                v.preload = isAndroid ? "metadata" : "auto";
+                v.preload = "auto";
                 v.setAttribute("muted", "");
                 v.setAttribute("autoplay", "");
                 v.setAttribute("loop", "");
                 v.setAttribute("playsinline", "");
                 v.setAttribute("webkit-playsinline", "");
                 v.setAttribute("x5-playsinline", "");
+                v.setAttribute("x5-video-player-type", "h5");
                 v.setAttribute("disableRemotePlayback", "");
 
                 var srcEl = document.createElement("source");
@@ -1780,17 +1787,8 @@
                     }
                 }
 
-                if (isAndroid) {
-                    // على الأندرويد فقط: نسمح برسم الواجهة وصور الأقسام أولاً ثم نبدأ تحميل الفيديو بسلاسة
-                    setTimeout(function () {
-                        v.preload = "auto";
-                        v.load();
-                        kickPlay();
-                    }, 450);
-                } else {
-                    v.load();
-                    kickPlay();
-                }
+                v.load();
+                kickPlay();
 
                 v.addEventListener("loadedmetadata", kickPlay, { once: true });
                 v.addEventListener("loadeddata", kickPlay, { once: true });
