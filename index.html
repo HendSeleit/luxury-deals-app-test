@@ -45,7 +45,7 @@
             left: 0;
             width: 34px;
             height: 34px;
-            z-index: 999;
+            z-index: 1260;
             pointer-events: none;
             transform-style: preserve-3d;
             will-change: transform;
@@ -127,7 +127,7 @@
            ============================================================ */
         .top-transparent-header {
             position: relative;
-            z-index: 1220;
+            z-index: 1120;
             width: 100%;
             direction: ltr !important;
             unicode-bidi: isolate;
@@ -154,7 +154,7 @@
             inset: 0;
             background: rgba(6, 2, 14, 0.82);
             display: none;
-            z-index: 1180;
+            z-index: 1110;
         }
 
         .search-backdrop.open {
@@ -1324,7 +1324,7 @@
             inset: 0;
             background: rgba(6, 2, 14, 0.82);
             display: none;
-            z-index: 1050;
+            z-index: 1350;
         }
 
         .drawer-backdrop.open {
@@ -1344,7 +1344,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            z-index: 1060;
+            z-index: 1360;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             box-shadow: 16px 0 44px rgba(0, 0, 0, 0.65);
@@ -2152,14 +2152,27 @@
         let isAuthenticating = false;
         let cart = [];
 
+        window.addEventListener("unhandledrejection", (event) => {
+            const msg = event && event.reason ? String(event.reason.message || event.reason) : "";
+            if (msg.includes("Messaging promise") && msg.includes("timed out")) {
+                event.preventDefault();
+                console.warn("Pi SDK host bridge unavailable or timed out; running in standalone mode.");
+            }
+        });
+
         function isInsidePiBrowser() {
-            return /PiBrowser/i.test(navigator.userAgent);
+            const uaMatch = /PiBrowser/i.test(navigator.userAgent);
+            const hasPiBridge = Boolean(window.Pi && (window.ReactNativeWebView || window.parent !== window));
+            return uaMatch && hasPiBridge;
         }
 
         function safeInitPi() {
             try {
                 if (window.Pi && typeof window.Pi.init === "function") {
-                    window.Pi.init({ version: "2.0", sandbox: PI_SANDBOX });
+                    const initResult = window.Pi.init({ version: "2.0", sandbox: PI_SANDBOX });
+                    if (initResult && typeof initResult.catch === "function") {
+                        initResult.catch((e) => console.warn("Pi.init bridge notice:", e));
+                    }
                     return true;
                 }
             } catch (e) {
