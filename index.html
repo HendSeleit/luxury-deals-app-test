@@ -3456,5 +3456,40 @@
             }
         }
     </script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const video = document.getElementById("heroBannerVideo");
+    if (!video) return;
+
+    // إجبار iOS و Pi Browser على اعتبار الفيديو صامت وداخل الصفحة
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+
+    const startVideo = () => {
+        video.muted = true;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(() => {
+                // إعادة المحاولة تلقائياً بعد 400 مللي ثانية
+                setTimeout(() => {
+                    video.muted = true;
+                    video.play().catch(() => {});
+                }, 400);
+            });
+        }
+    };
+
+    // تشغيل فوري وعند جاهزية البيانات
+    startVideo();
+    video.addEventListener("loadedmetadata", startVideo);
+    video.addEventListener("canplay", startVideo);
+    window.addEventListener("pageshow", startVideo);
+});
+</script>
+
 </body>
 </html>
