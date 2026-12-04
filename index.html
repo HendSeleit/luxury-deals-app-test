@@ -455,6 +455,17 @@
             pointer-events: none;
         }
 
+        /* إخفاء أيقونة التشغيل الافتراضية لمتصفحات iOS و Pi Browser WebView تماماً */
+        .hero-banner-video::-webkit-media-controls,
+        .hero-banner-video::-webkit-media-controls-panel,
+        .hero-banner-video::-webkit-media-controls-play-button,
+        .hero-banner-video::-webkit-media-controls-start-playback-button {
+            display: none !important;
+            -webkit-appearance: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
         .hero-banner-overlay {
             position: absolute;
             inset: 0;
@@ -1715,15 +1726,27 @@
         <video
             id="heroBannerVideo"
             class="hero-banner-video"
+            src="media/BREEZE26_SITE_HOMEPAGE_VAGUE_II_Video_Desktop.mp4"
             autoplay
             loop
             muted
             playsinline
             webkit-playsinline
+            x5-playsinline
             preload="auto"
-        >
-            <source src="media/BREEZE26_SITE_HOMEPAGE_VAGUE_II_Video_Desktop.mp4" type="video/mp4">
-        </video>
+        ></video>
+        <script>
+            (function () {
+                var v = document.getElementById("heroBannerVideo");
+                if (v) {
+                    v.muted = true;
+                    v.defaultMuted = true;
+                    v.playsInline = true;
+                    var p = v.play();
+                    if (p && typeof p.catch === "function") p.catch(function () {});
+                }
+            })();
+        </script>
         <div class="hero-banner-overlay"></div>
 
         <!-- نص تحريري أنيق أسفل الفيديو -->
@@ -3244,6 +3267,21 @@
                 vid.addEventListener(evtName, () => {
                     forceHeroVideoPaint(vid);
                 }, { passive: true });
+            });
+
+            if ("IntersectionObserver" in window) {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            forceHeroVideoPaint(vid);
+                        }
+                    });
+                }, { threshold: 0.05 });
+                io.observe(vid);
+            }
+
+            document.addEventListener("visibilitychange", () => {
+                if (!document.hidden) forceHeroVideoPaint(vid);
             });
 
             window.addEventListener("load", () => {
