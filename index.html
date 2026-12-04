@@ -37,7 +37,7 @@
         }
 
         /* ============================================================
-           نظام الفراشة ثلاثية الأبعاد (معتمد دون أي تغيير)
+           نظام الفراشة ثلاثية الأبعاد
            ============================================================ */
         #realButterfly {
             position: fixed;
@@ -159,7 +159,6 @@
             position: relative;
         }
 
-        /* طبقة تظليل فورية تحت شريط البحث المنسدل لمنع أي تداخل أو جليتش */
         .search-backdrop {
             position: fixed;
             inset: 0;
@@ -172,7 +171,6 @@
             display: block;
         }
 
-        /* شريط البحث المنسدل الاحترافي في نفس مكان أيقونة السيرش */
         .inline-search-wrapper {
             position: relative;
             display: inline-flex;
@@ -397,7 +395,6 @@
             white-space: nowrap;
         }
 
-        /* عنوان البراند ونقاط هبوط الفراشة (ثابت باللغة الإنجليزية و LTR) */
         .title-container {
             position: relative;
             display: inline-block;
@@ -430,7 +427,6 @@
             position: relative;
         }
 
-        /* بانر الفيديو بعرض الشاشة مع تظليل خفيف لتهدئة السطوع */
         .hero-banner-wrapper {
             position: relative;
             z-index: 1;
@@ -466,7 +462,6 @@
             pointer-events: none;
         }
 
-        /* إخفاء أيقونة التشغيل الافتراضية لمتصفحات iOS و Pi Browser WebView تماماً */
         .hero-banner-video::-webkit-media-controls,
         .hero-banner-video::-webkit-media-controls-panel,
         .hero-banner-video::-webkit-media-controls-play-button,
@@ -519,7 +514,7 @@
         }
 
         /* ============================================================
-           تنسيق اللابتوب والويب: شريط ثابت شفاف فوق الفيديو + مقاس بانر مريح للعين
+           تنسيق اللابتوب والويب: شريط ثابت شفاف فوق الفيديو + مقاس بانر متوازن
            ============================================================ */
         @media (min-width: 761px) {
             .top-transparent-header {
@@ -527,14 +522,14 @@
                 top: 0;
                 left: 0;
                 right: 0;
-                background: linear-gradient(180deg, rgba(16, 5, 29, 0.42) 0%, rgba(16, 5, 29, 0.12) 100%);
+                background: linear-gradient(180deg, rgba(16, 5, 29, 0.45) 0%, rgba(16, 5, 29, 0.14) 100%);
                 backdrop-filter: none;
                 -webkit-backdrop-filter: none;
                 border-bottom: 1px solid rgba(212, 166, 74, 0.14);
             }
             .hero-banner-wrapper {
                 width: 100%;
-                height: clamp(340px, 44vh, 460px);
+                height: clamp(360px, 46vh, 480px);
             }
             .hero-banner-video {
                 width: 100%;
@@ -543,25 +538,25 @@
                 object-position: center 20%;
             }
             .hero-editorial-caption {
-                padding: 14px 24px 16px;
+                padding: 16px 24px 18px;
             }
             .hero-editorial-caption h2 {
-                font-size: 1.8rem;
+                font-size: 1.9rem;
             }
             .hero-editorial-caption p {
-                font-size: 0.92rem;
-                margin-top: 3px;
+                font-size: 0.95rem;
+                margin-top: 4px;
             }
         }
 
         /* ============================================================
-           6 Categories Grid — ثبات الكلام في شمال الصورة وعزل الطبقات احترافياً
+           6 Categories Grid
            ============================================================ */
         .main-container {
             max-width: 1180px;
             width: 100%;
             margin: 0 auto;
-            padding: 26px 20px 38px;
+            padding: 28px 20px 36px;
             flex: 1;
         }
 
@@ -699,12 +694,12 @@
            Global Trusted Delivery Section
            ============================================================ */
         .trust-banner-section {
-            margin-top: 34px;
+            margin-top: 30px;
             border-radius: 16px;
             border: 1px solid var(--border-gold);
             position: relative;
             overflow: hidden;
-            padding: 54px 24px;
+            padding: 46px 24px;
             text-align: center;
             background:
                 radial-gradient(circle at 20% 30%, rgba(212, 166, 74, 0.22), transparent 55%),
@@ -774,7 +769,7 @@
         .newsletter-footer-block {
             background: linear-gradient(180deg, #10051d 0%, #090211 100%);
             border-top: 1px solid var(--border-gold);
-            padding: 46px 20px 26px;
+            padding: 40px 20px 24px;
             text-align: center;
         }
 
@@ -790,13 +785,13 @@
             font-size: 0.9rem;
             color: var(--text-muted);
             max-width: 560px;
-            margin: 0 auto 22px;
+            margin: 0 auto 20px;
             line-height: 1.55;
         }
 
         .newsletter-form {
             max-width: 520px;
-            margin: 0 auto 34px;
+            margin: 0 auto 28px;
             display: flex;
             align-items: stretch;
             gap: 12px;
@@ -839,11 +834,10 @@
             background: rgba(212, 166, 74, 0.16);
         }
 
-        /* لوجو التطبيق بشكل مفرغ وأنيق من media/wow.jpg */
         .hollow-logo-wrap {
-            width: 86px;
-            height: 86px;
-            margin: 0 auto 24px;
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 22px;
             border-radius: 50%;
             border: 1.5px solid rgba(212, 166, 74, 0.62);
             padding: 6px;
@@ -869,7 +863,7 @@
             align-items: center;
             justify-content: center;
             gap: 18px 26px;
-            margin-bottom: 26px;
+            margin-bottom: 22px;
         }
 
         .footer-primary-links button,
@@ -904,7 +898,7 @@
 
         .footer-bottom-legal {
             border-top: 1px solid rgba(212, 166, 74, 0.18);
-            padding-top: 18px;
+            padding-top: 16px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -932,7 +926,6 @@
             color: var(--gold-bright);
         }
 
-        /* أزرار خريطة الموقع النشطة */
         .sitemap-links-grid {
             display: flex;
             flex-wrap: wrap;
@@ -1140,7 +1133,7 @@
         }
 
         /* ============================================================
-           صفحة المحتوى القانوني داخل التطبيق (متوافقة مع هوية التطبيق)
+           صفحة المحتوى القانوني داخل التطبيق
            ============================================================ */
         #legalWorkspace {
             display: none;
@@ -1639,7 +1632,8 @@
             }
         })();
     </script>
-    <!-- الفراشة ثلاثية الأبعاد المعتمدة (حركة ورفرفة وأجنحة بدون أي تغيير) -->
+
+    <!-- الفراشة ثلاثية الأبعاد -->
     <div id="realButterfly" aria-hidden="true">
         <div class="butterfly-body-3d">
             <div class="wing wing-left"></div>
@@ -1647,12 +1641,11 @@
         </div>
     </div>
 
-    <!-- طبقة تظليل فورية عند فتح السيرش لمنع أي تداخل أو جليتش مع الطبقات السفلية -->
+    <!-- طبقة تظليل فورية عند فتح السيرش -->
     <div id="searchBackdrop" class="search-backdrop" onclick="closeInlineSearch()"></div>
 
     <!-- الشريط العلوي -->
     <header class="top-transparent-header" dir="ltr">
-        <!-- يسار الشريط: الثلاث شرطات + شريط البحث المنسدل في نفس مكان الأيقونة -->
         <div class="header-left-controls">
             <button class="nav-icon-btn" onclick="openSideDrawer()" aria-label="Menu">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
@@ -1691,14 +1684,11 @@
             </div>
         </div>
 
-        <!-- منتصف الشريط: اسم التطبيق مع نقاط هبوط الفراشة المعتمدة -->
         <div class="title-container" dir="ltr" onclick="goHome()">
             <h1 class="brand-main-title" dir="ltr"><span class="perch-point" id="perchL">L</span>uxury <span class="perch-point" id="perchD">D</span>eals Stor<span class="perch-point" id="perchE">e</span></h1>
         </div>
 
-        <!-- يمين الشريط: تسجيل الدخول + تسجيل الخروج + السلة + الهاتف + اللغة -->
         <div class="header-right-controls">
-            <!-- زر تسجيل الدخول بـ Pi -->
             <button id="piAuthBtn" class="nav-icon-btn" onclick="signInWithPi()" title="Sign in with Pi">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path>
@@ -1708,7 +1698,6 @@
                 </svg>
             </button>
 
-            <!-- زر تسجيل الخروج -->
             <button id="piSignOutBtn" class="nav-icon-btn" onclick="signOutFromPi()" title="Sign Out">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -1717,7 +1706,6 @@
                 </svg>
             </button>
 
-            <!-- زر السلة مع عداد العناصر -->
             <button id="cartIconBtn" class="nav-icon-btn" onclick="openCart()" title="Shopping Cart">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -1727,21 +1715,19 @@
                 <span id="cartCount" class="cart-badge-pill">0</span>
             </button>
 
-            <!-- أيقونة الهاتف للاتصال المباشر -->
             <a href="tel:+201000000000" class="nav-icon-btn" title="Call Us">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                 </svg>
             </a>
 
-            <!-- زر تبديل اللغة -->
             <button id="langToggleBtn" class="lang-circle-btn" onclick="toggleLanguage()" title="Switch to Arabic">AR</button>
         </div>
 
         <span id="piUserBadge" class="pi-user-chip" style="display:none;"></span>
     </header>
 
-    <!-- بانر الفيديو بعرض الشاشة بدون صورة ثابتة تغطيه عند التحميل -->
+    <!-- بانر الفيديو بعرض الشاشة -->
     <section class="hero-banner-wrapper" id="heroBannerWrapper">
         <video
             id="heroBannerVideo"
@@ -1757,7 +1743,6 @@
         </video>
         <div class="hero-banner-overlay"></div>
 
-        <!-- نص تحريري أنيق أسفل الفيديو -->
         <div class="hero-editorial-caption">
             <h2 data-i18n="heroTitle">Luxurious Exclusivity</h2>
             <p id="subTagline" data-i18n="heroSubtitle">Curated elite collections verified by the global Pi Network</p>
@@ -1767,7 +1752,6 @@
     <!-- الواجهة الرئيسية: الأقسام الستة + قسم الثقة -->
     <main id="homeView" class="main-container">
         <section class="categories-grid" aria-label="Luxury Categories">
-            <!-- 1. قسم المجوهرات -->
             <article class="category-banner-card" onclick="openCategory('jewelry')">
                 <img class="category-card-bg-img" src="media/image_2f28c66c.jpeg" alt="Jewelry">
                 <div class="category-card-shade"></div>
@@ -1778,7 +1762,6 @@
                 </div>
             </article>
 
-            <!-- 2. قسم الساعات -->
             <article class="category-banner-card" onclick="openCategory('watches')">
                 <img class="category-card-bg-img" src="media/sdgy.jpg" alt="Watches">
                 <div class="category-card-shade"></div>
@@ -1789,7 +1772,6 @@
                 </div>
             </article>
 
-            <!-- 3. قسم الشنط -->
             <article class="category-banner-card" onclick="openCategory('bags')">
                 <img class="category-card-bg-img" src="media/dsw.jpg" alt="Bags">
                 <div class="category-card-shade"></div>
@@ -1800,7 +1782,6 @@
                 </div>
             </article>
 
-            <!-- 4. قسم السيارات -->
             <article class="category-banner-card" onclick="openCategory('cars')">
                 <img class="category-card-bg-img" src="media/4c2e5b5b.jpeg" alt="Cars">
                 <div class="category-card-shade"></div>
@@ -1811,7 +1792,6 @@
                 </div>
             </article>
 
-            <!-- 5. قسم العقارات -->
             <article class="category-banner-card" onclick="openCategory('realestate')">
                 <img class="category-card-bg-img" src="media/djj.jpg" alt="Real Estate">
                 <div class="category-card-shade"></div>
@@ -1822,7 +1802,6 @@
                 </div>
             </article>
 
-            <!-- 6. قسم الأنتيك والقطع النادرة -->
             <article class="category-banner-card" onclick="openCategory('antiques')">
                 <img class="category-card-bg-img" src="media/rrw.jpg" alt="Antiques">
                 <div class="category-card-shade"></div>
@@ -1899,12 +1878,10 @@
             <button type="submit" class="newsletter-submit-btn" data-i18n="subscribe">SUBSCRIBE</button>
         </form>
 
-        <!-- لوجو التطبيق بشكل مفرغ من media/wow.jpg -->
         <div class="hollow-logo-wrap" title="Luxury Deals Store">
             <img src="media/wow.jpg" alt="Luxury Deals Store Logo">
         </div>
 
-        <!-- الروابط الأساسية + اشتراك كبار الشخصيات VIP + انستجرام -->
         <div class="footer-primary-links">
             <button onclick="openInfoModal('contact')" data-i18n="contactUs">CONTACT US</button>
             <button onclick="openInfoModal('services')" data-i18n="services">SERVICES</button>
@@ -1912,7 +1889,6 @@
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
         </div>
 
-        <!-- الشريط القانوني يفتح صفحة legal.html داخل التطبيق بنفس أسلوب الأقسام -->
         <div class="footer-bottom-legal">
             <button type="button" onclick="openLegalView('legal')" data-i18n="legal">LEGAL</button>
             <button type="button" onclick="openLegalView('privacy')" data-i18n="privacy">PRIVACY POLICY</button>
@@ -1922,7 +1898,7 @@
         </div>
     </footer>
 
-    <!-- القائمة الجانبية (الثلاث شرطات) -->
+    <!-- القائمة الجانبية -->
     <div id="sideDrawerBackdrop" class="drawer-backdrop" onclick="closeSideDrawer()">
         <nav class="side-drawer" onclick="event.stopPropagation()">
             <div class="drawer-header">
@@ -1987,8 +1963,7 @@
 
     <script>
         /* ============================================================
-           محرك الفراشة (تثبيت زاوية 45 درجة + لمس دقيق + مسار غير منتظم)
-           تم الإبقاء عليه كما هو بدون أي تغيير
+           محرك الفراشة
            ============================================================ */
         (function initButterfly() {
             const butterfly = document.getElementById("realButterfly");
@@ -2170,14 +2145,13 @@
         })();
 
         /* ============================================================
-           CONFIG - Configured for Luxury Deals Store (محفوظ بدقة)
+           CONFIG - Configured for Luxury Deals Store
            ============================================================ */
         const PI_CLIENT_ID = "fwnAJNdKh6gUjNl9SAXNHrKw9wwbvlxwKPfrg2di-_8";
         const PI_REDIRECT_URI = "https://luxury-deals-app-test.vercel.app/";
         const PI_SANDBOX = false;
         const PI_EXTERNAL_SCOPES = "username wallet_address";
         const SYNC_CHANNEL = "pi_a2u_pioneers_sync_948271";
-        /* ============================================================ */
 
         let authenticatedUser = null;
         let accessToken = null;
@@ -2554,9 +2528,6 @@
             ws.scrollIntoView({ behavior: "smooth" });
         }
 
-        /* ============================================================
-           فتح وعرض محتوى legal.html داخل التطبيق بشكل منسق وأنيق
-           ============================================================ */
         let legalViewActive = false;
         let currentLegalSection = "all";
         let cachedLegalHtmlText = null;
@@ -2844,9 +2815,6 @@
             renderCategoryWorkspace();
         }
 
-        /* ============================================================
-           القائمة الجانبية، البحث، النشرة البريدية، النوافذ، وتبديل اللغة
-           ============================================================ */
         function openSideDrawer() {
             closeInlineSearch();
             document.body.classList.add("drawer-open");
@@ -3219,9 +3187,6 @@
             }
         }
 
-        /* ============================================================
-           تحميل وتشغيل وإعادة رسم فيديو البنر فوراً بدون أي صورة ثابتة وبدون انتظار حركة الشاشة
-           ============================================================ */
         function forceHeroVideoPaint(vid) {
             if (!vid) return;
             vid.muted = true;
